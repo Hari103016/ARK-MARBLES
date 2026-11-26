@@ -586,3 +586,414 @@
     font-size: 15px;
   }
 }
+
+/* =====================================================
+   ARK MARBLES — RESPONSIVE PRODUCT COLLECTION
+   Desktop/Laptop: 4 columns
+   Tablet/Mobile: 3 columns
+   ===================================================== */
+
+/* Desktop and laptop */
+.lux-product-grid:not(.list-view) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+/* Tablet and mobile */
+@media (max-width: 768px) {
+
+  .lux-product-grid:not(.list-view) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .lux-product-card {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .lux-product-image {
+    aspect-ratio: 1 / 1;
+  }
+
+  .lux-product-info {
+    padding: 8px;
+    min-width: 0;
+  }
+
+  .lux-card-title {
+    font-size: 13px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .lux-product-description {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .lux-card-features {
+    gap: 5px;
+  }
+
+  .lux-card-features svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .lux-card-features span {
+    font-size: 9px;
+  }
+
+  .lux-product-price {
+    font-size: 12px;
+  }
+
+  .lux-card-stock {
+    font-size: 9px;
+  }
+
+  .lux-details-button {
+    min-height: 34px;
+    padding: 7px 5px;
+    font-size: 11px;
+    gap: 4px;
+  }
+
+  .lux-details-button svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .lux-image-category {
+    font-size: 9px;
+  }
+
+  .lux-card-heart svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Small mobile phones */
+@media (max-width: 480px) {
+
+  .lux-product-grid:not(.list-view) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .lux-product-info {
+    padding: 5px;
+  }
+
+  .lux-card-title {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+
+  .lux-product-description {
+    font-size: 9px;
+    line-height: 1.3;
+  }
+
+  .lux-card-features {
+    gap: 3px;
+  }
+
+  .lux-card-features span {
+    font-size: 8px;
+  }
+
+  .lux-product-price {
+    font-size: 10px;
+  }
+
+  .lux-card-stock {
+    font-size: 8px;
+  }
+
+  .lux-details-button {
+    min-height: 30px;
+    padding: 5px 2px;
+    font-size: 9px;
+  }
+
+  .lux-image-category {
+    font-size: 8px;
+  }
+}
+
+/* =====================================================
+   ARK MARBLES — FINAL MOBILE-ONLY DESIGN
+   Desktop and laptop styles remain unchanged
+   Reference: 3 products per row
+   ===================================================== */
+
+@media screen and (max-width: 768px) {
+
+  /* Three products per row */
+  .lux-marble-page .lux-product-grid:not(.list-view) {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    align-items: stretch;
+  }
+
+  /* Compact product cards */
+  .lux-marble-page .lux-product-card {
+    min-width: 0;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    transform: none;
+  }
+
+  /* Square product images */
+  .lux-marble-page .lux-product-image {
+    width: 100%;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+    flex: 0 0 auto !important;
+  }
+
+  .lux-marble-page .lux-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Product information */
+  .lux-marble-page .lux-product-info {
+    min-width: 0;
+    padding: 8px !important;
+  }
+
+  .lux-marble-page .lux-product-category {
+    flex-wrap: wrap;
+    gap: 3px;
+    margin-bottom: 6px;
+    font-size: 8px;
+    letter-spacing: 0.4px;
+  }
+
+  .lux-marble-page .lux-availability {
+    font-size: 8px;
+  }
+
+  /* Product name */
+  .lux-marble-page .lux-card-title,
+  .lux-marble-page .lux-product-title-row h3 {
+    min-width: 0;
+    font-size: 12px !important;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  /* Description */
+  .lux-marble-page .lux-product-description {
+    min-height: 0;
+    margin: 5px 0 8px;
+    font-size: 9px !important;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+
+  /* Product features */
+  .lux-marble-page .lux-card-features {
+    gap: 3px;
+    padding-bottom: 8px;
+  }
+
+  .lux-marble-page .lux-card-features > div {
+    gap: 4px;
+  }
+
+  .lux-marble-page .lux-card-features svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .lux-marble-page .lux-card-features span {
+    font-size: 8px;
+    line-height: 1.25;
+  }
+
+  /* Price and stock */
+  .lux-marble-page .lux-card-price-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    margin: 8px 0;
+  }
+
+  .lux-marble-page .lux-card-price-row .lux-product-price,
+  .lux-marble-page .lux-product-price {
+    font-size: 13px !important;
+    line-height: 1.3;
+  }
+
+  .lux-marble-page .lux-card-stock {
+    gap: 4px;
+    font-size: 8px;
+  }
+
+  .lux-marble-page .lux-card-stock i {
+    width: 6px;
+    height: 6px;
+  }
+
+  /* Product button */
+  .lux-marble-page .lux-details-button {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    min-height: 30px !important;
+    padding: 5px 3px;
+    gap: 3px;
+    border-radius: 18px;
+    font-size: 10px !important;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  /* Wishlist icon */
+  .lux-marble-page .lux-card-heart {
+    top: 6px;
+    right: 6px;
+    width: 27px;
+    height: 27px;
+  }
+
+  .lux-marble-page .lux-card-heart svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Collection spacing */
+  .lux-marble-page .lux-collection {
+    padding: 18px 12px 30px;
+  }
+
+  /* Search and sorting */
+  .lux-marble-page .lux-toolbar {
+    gap: 7px;
+    padding: 7px;
+  }
+
+  .lux-marble-page .lux-search input {
+    font-size: 12px;
+  }
+
+  .lux-marble-page .lux-sort select {
+    min-width: 0;
+    font-size: 11px;
+  }
+
+  /* List view remains a list */
+  .lux-marble-page .lux-product-grid.list-view {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Extra compact spacing on small phones */
+@media screen and (max-width: 480px) {
+
+  .lux-marble-page .lux-product-grid:not(.list-view) {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+
+  .lux-marble-page .lux-product-info {
+    padding: 6px !important;
+  }
+
+  .lux-marble-page .lux-card-title,
+  .lux-marble-page .lux-product-title-row h3 {
+    font-size: 11px !important;
+  }
+
+  .lux-marble-page .lux-product-description {
+    font-size: 8px !important;
+  }
+
+  .lux-marble-page .lux-card-price-row .lux-product-price,
+  .lux-marble-page .lux-product-price {
+    font-size: 12px !important;
+  }
+
+  .lux-marble-page .lux-details-button {
+    min-height: 28px !important;
+    font-size: 9px !important;
+  }
+
+  .lux-marble-page .lux-image-category {
+    bottom: 6px;
+    left: 6px;
+    padding: 5px 6px;
+    font-size: 7px;
+    letter-spacing: 0.3px;
+  }
+}
+
+/* FIX MARBLES MOBILE — ALIGN ALL PRODUCT CARDS */
+
+@media (max-width: 480px) {
+  .lux-marble-page .lux-product-grid:not(.list-view) {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-auto-rows: 1fr !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+
+  .lux-marble-page .lux-product-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-self: stretch !important;
+    height: 100% !important;
+    min-height: 100% !important;
+  }
+
+  .lux-marble-page .lux-product-image {
+    width: 100% !important;
+    height: 125px !important;
+    flex: 0 0 125px !important;
+  }
+
+  .lux-marble-page .lux-product-info {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+  }
+
+  .lux-marble-page .lux-product-title-row {
+    min-height: 36px !important;
+  }
+
+  .lux-marble-page .lux-product-description {
+    min-height: 42px !important;
+  }
+
+  .lux-marble-page .lux-card-features {
+    min-height: 55px !important;
+  }
+
+  .lux-marble-page .lux-card-price-row {
+    margin-top: auto !important;
+    min-height: 25px !important;
+  }
+
+  .lux-marble-page .lux-details-button {
+    width: 100% !important;
+    min-height: 30px !important;
+  }
+}

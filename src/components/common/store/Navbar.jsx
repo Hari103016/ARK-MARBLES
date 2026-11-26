@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 
@@ -39,9 +38,14 @@ export default function Navbar() {
   const { wishlistCount = 0 } = useWishlist();
   const { user, profile } = useAuth();
 
-  const closeMenu = () => setMenuOpen(false);
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
 
-  // SEARCH FUNCTION
+  const closeSearch = () => {
+    setSearchOpen(false);
+  };
+
   const handleSearch = (event) => {
     event.preventDefault();
 
@@ -53,30 +57,47 @@ export default function Navbar() {
 
     setSearchText("");
     setSearchOpen(false);
-    closeMenu();
+    setMenuOpen(false);
   };
 
-  // REQUEST QUOTE FUNCTION
   const handleQuoteClick = () => {
-    closeMenu();
+    setMenuOpen(false);
     setSearchOpen(false);
     navigate("/contact#quote");
+  };
+
+  const toggleSearch = () => {
+    setSearchOpen((previous) => !previous);
+    setMenuOpen(false);
+  };
+
+  const toggleMenu = () => {
+    setMenuOpen((previous) => !previous);
+    setSearchOpen(false);
   };
 
   return (
     <header className="store-navbar">
       <div className="store-navbar-main">
 
+        {/* HEADER */}
         <div className="store-navbar-inner">
 
-          {/* BRAND LOGO */}
+          {/* BRAND */}
           <Link
             to="/"
             className="store-brand"
             aria-label="ARK MARBLES home"
-            onClick={closeMenu}
+            onClick={() => {
+              closeMenu();
+              closeSearch();
+            }}
           >
-            <span className="store-brand-mark">A</span>
+            <img
+              src="/images/logos/ARK-MARBLES-A-LOGO.png"
+              alt="ARK MARBLES"
+              className="navbar-logo-image"
+            />
 
             <span className="store-brand-text">
               <strong>ARK MARBLES</strong>
@@ -84,7 +105,7 @@ export default function Navbar() {
             </span>
           </Link>
 
-          {/* MAIN NAVIGATION */}
+          {/* NAVIGATION */}
           <nav
             className={`store-navigation ${
               menuOpen ? "is-open" : ""
@@ -98,23 +119,21 @@ export default function Navbar() {
                 end={item.end || false}
                 onClick={closeMenu}
                 className={({ isActive }) =>
-                  `store-nav-link ${
-                    isActive ? "active" : ""
-                  }`
+                  `store-nav-link ${isActive ? "active" : ""}`
                 }
               >
-                {item.label}
+                <span>{item.label}</span>
 
                 {item.dropdown && (
                   <ChevronDown
-                    size={16}
+                    size={15}
                     className="nav-chevron"
                   />
                 )}
               </NavLink>
             ))}
 
-            {/* ADMIN LINK */}
+            {/* ADMIN */}
             {user && profile?.role === "admin" && (
               <Link
                 to="/admin"
@@ -125,7 +144,7 @@ export default function Navbar() {
               </Link>
             )}
 
-            {/* MOBILE REQUEST QUOTE */}
+            {/* MOBILE QUOTE */}
             <button
               type="button"
               className="store-nav-quote mobile-quote"
@@ -153,25 +172,22 @@ export default function Navbar() {
 
             <button
               type="submit"
-              aria-label="Search"
+              aria-label="Search products"
             >
               <Search size={19} />
             </button>
           </form>
 
-          {/* RIGHT SIDE ACTIONS */}
+          {/* ACTIONS */}
           <div className="store-navbar-actions">
 
             {/* MOBILE SEARCH */}
             <button
               type="button"
               className="store-search-mobile"
-              aria-label="Open search"
+              aria-label="Toggle search"
               aria-expanded={searchOpen}
-              onClick={() => {
-                setSearchOpen((open) => !open);
-                setMenuOpen(false);
-              }}
+              onClick={toggleSearch}
             >
               <Search size={21} />
             </button>
@@ -208,7 +224,7 @@ export default function Navbar() {
               )}
             </Link>
 
-            {/* DESKTOP REQUEST QUOTE */}
+            {/* DESKTOP QUOTE */}
             <button
               type="button"
               className="store-nav-quote desktop-quote"
@@ -232,18 +248,13 @@ export default function Navbar() {
               </span>
             </Link>
 
-            {/* MOBILE MENU BUTTON */}
+            {/* MENU */}
             <button
               type="button"
               className="store-menu-toggle"
-              aria-label={
-                menuOpen ? "Close menu" : "Open menu"
-              }
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
-              onClick={() => {
-                setMenuOpen((open) => !open);
-                setSearchOpen(false);
-              }}
+              onClick={toggleMenu}
             >
               {menuOpen ? (
                 <X size={23} />
@@ -251,7 +262,6 @@ export default function Navbar() {
                 <Menu size={23} />
               )}
             </button>
-
           </div>
         </div>
 
@@ -274,13 +284,12 @@ export default function Navbar() {
 
             <button
               type="submit"
-              aria-label="Search"
+              aria-label="Search products"
             >
               <Search size={19} />
             </button>
           </form>
         )}
-
       </div>
     </header>
   );

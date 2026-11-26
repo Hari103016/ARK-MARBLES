@@ -1,0 +1,165 @@
+
+.am-privacy {
+  width: 100%;
+  color: #fff;
+}
+
+.am-privacy-header {
+  margin-bottom: 28px;
+}
+
+.am-privacy-eyebrow {
+  color: #d4af37;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.am-privacy-header h2 {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  margin: 12px 0;
+}
+
+.am-privacy-header p {
+  font-size: 16px;
+  color: #aaa;
+}
+
+.am-privacy-card {
+  background: #0d0d0d;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  padding: 35px;
+  margin-bottom: 20px;
+}
+
+.am-privacy-icon {
+  color: #d4af37;
+  margin-bottom: 18px;
+}
+
+.am-privacy-card h3 {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.am-privacy-card p {
+  color: #aaa;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.am-privacy-content {
+  background: #0d0d0d;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  padding: 30px;
+}
+
+.am-privacy-content section {
+  padding: 20px 0;
+  border-bottom: 1px solid #242424;
+}
+
+.am-privacy-content section:first-child {
+  padding-top: 0;
+}
+
+.am-privacy-content section:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.am-privacy-content h3 {
+  color: #d4af37;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.am-privacy-content p {
+  color: #aaa;
+  font-size: 15px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .am-privacy-header h2 {
+    font-size: 28px;
+  }
+
+  .am-privacy-header p {
+    font-size: 14px;
+  }
+
+  .am-privacy-card,
+  .am-privacy-content {
+    padding: 20px;
+  }
+
+  .am-privacy-content h3 {
+    font-size: 18px;
+  }
+
+  .am-privacy-content p {
+    font-size: 14px;
+  }
+}
+/* =========================
+   MOBILE - PRIVACY POLICY
+========================= */
+@media screen and (max-width: 600px) {
+  .am-privacy-page {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+  }
+
+  .am-privacy-page h1 {
+    font-size: 22px;
+  }
+
+  .am-privacy-page h2 {
+    font-size: 17px;
+  }
+
+  .am-privacy-page h3 {
+    font-size: 14px;
+  }
+
+  .am-privacy-page p,
+  .am-privacy-page li {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .am-privacy-page article,
+  .am-privacy-page section,
+  .am-privacy-page [class*="card"] {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .am-privacy-page ul,
+  .am-privacy-page ol {
+    padding-left: 20px;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .am-privacy-page h1 {
+    font-size: 20px;
+  }
+
+  .am-privacy-page h2 {
+    font-size: 15px;
+  }
+
+  .am-privacy-page p,
+  .am-privacy-page li {
+    font-size: 11px;
+  }
+}

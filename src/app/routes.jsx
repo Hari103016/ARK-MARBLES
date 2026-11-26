@@ -1,4 +1,3 @@
-
 import { Navigate, Route, Routes } from "react-router-dom";
 
 // STORE PAGES
@@ -27,11 +26,18 @@ import OrderConfirmation from "../pages/checkout/OrderConfirmation.jsx";
 // CUSTOMER ACCOUNT
 import CustomerDashboard from "../pages/customer/CustomerDashboard.jsx";
 import Profile from "../pages/customer/CustomerProfile.jsx";
-import Addresses from "../pages/customer/CustomerAddresses.jsx";
+import Addresses from "../pages/customer/Addresses.jsx";
 import Wishlist from "../pages/customer/Wishlist.jsx";
 import MyOrders from "../pages/customer/MyOrders.jsx";
 import CustomerOrderDetails from "../pages/customer/OrderDetails.jsx";
 import MyEnquiries from "../pages/customer/MyEnquiries.jsx";
+
+// CUSTOMER ACCOUNT - ADDITIONAL PAGES
+import Notifications from "../pages/customer/Notifications.jsx";
+import HelpSupport from "../pages/customer/HelpSupport.jsx";
+import AboutUs from "../pages/customer/AboutUs.jsx";
+import PrivacyPolicy from "../pages/customer/CustomerPrivacy.jsx";
+import TermsConditions from "../pages/customer/TermsConditions.jsx";
 
 // ADMIN PAGES
 import Dashboard from "../pages/admin/Dashboard.jsx";
@@ -149,7 +155,10 @@ export default function AppRoutes() {
           </ProtectedRoute>
         }
       >
+        {/* DASHBOARD */}
         <Route index element={<CustomerDashboard />} />
+
+        {/* EXISTING ACCOUNT PAGES */}
         <Route path="profile" element={<Profile />} />
         <Route path="addresses" element={<Addresses />} />
         <Route path="wishlist" element={<Wishlist />} />
@@ -161,6 +170,13 @@ export default function AppRoutes() {
         />
 
         <Route path="enquiries" element={<MyEnquiries />} />
+
+        {/* ADDITIONAL ACCOUNT PAGES */}
+        <Route path="notifications" element={<Notifications />} />
+        <Route path="help" element={<HelpSupport />} />
+        <Route path="about" element={<AboutUs />} />
+        <Route path="privacy" element={<PrivacyPolicy />} />
+        <Route path="terms" element={<TermsConditions />} />
       </Route>
 
       {/* ADMIN PANEL */}
@@ -219,7 +235,6 @@ export default function AppRoutes() {
 
         {/* RECYCLE BIN */}
         <Route path="recycle-bin" element={<RecycleBin />} />
-
       </Route>
 
       {/* UNKNOWN ADMIN URLS */}

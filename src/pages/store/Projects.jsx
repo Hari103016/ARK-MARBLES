@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 
 import {
@@ -77,13 +76,9 @@ const projects = [
 export default function Projects() {
   return (
     <main className="ark-projects-page">
-
       {/* HERO SECTION */}
-
       <section className="ark-projects-hero">
-
         <div className="ark-projects-hero-content">
-
           <span className="ark-eyebrow">
             OUR WORK • OUR QUALITY
           </span>
@@ -101,7 +96,6 @@ export default function Projects() {
           </p>
 
           <div className="ark-projects-hero-actions">
-
             <a
               href="#project-gallery"
               className="ark-gold-button"
@@ -116,36 +110,28 @@ export default function Projects() {
             >
               Start Your Project
             </Link>
-
           </div>
-
         </div>
 
         {/* HERO IMAGE */}
-
         <div className="ark-projects-hero-image">
-
           <img
             src="/images/projects/project-1.png"
             alt="Luxury marble hotel lobby concept"
-            fetchPriority="high"
+            loading="eager"
+            fetchpriority="high"
           />
 
           <div className="ark-projects-image-overlay">
             <span>ARK MARBLES</span>
             <p>Premium Spaces. Timeless Elegance.</p>
           </div>
-
         </div>
-
       </section>
 
       {/* INTRODUCTION */}
-
       <section className="ark-projects-intro">
-
         <div>
-
           <span className="ark-eyebrow">
             OUR PORTFOLIO
           </span>
@@ -155,7 +141,6 @@ export default function Projects() {
             <br />
             <span>Make an Impression</span>
           </h2>
-
         </div>
 
         <p>
@@ -163,47 +148,35 @@ export default function Projects() {
           commercial interiors, explore premium marble
           applications and inspiring design concepts.
         </p>
-
       </section>
 
       {/* PROJECT GALLERY */}
-
       <section
         className="ark-project-gallery"
         id="project-gallery"
       >
-
         <div className="ark-section-heading">
-
           <div>
-
             <span className="ark-eyebrow">
               DESIGN INSPIRATION
             </span>
 
             <h2>Our Projects</h2>
-
           </div>
 
           <span className="ark-project-count">
             {String(projects.length).padStart(2, "0")} PROJECTS
           </span>
-
         </div>
 
         <div className="ark-project-grid">
-
           {projects.map((project) => (
-
             <article
               className="ark-project-card"
               key={project.id}
             >
-
               {/* PROJECT IMAGE */}
-
               <div className="ark-project-image">
-
                 <img
                   src={project.image}
                   alt={project.title}
@@ -221,13 +194,10 @@ export default function Projects() {
                 >
                   <ArrowUpRight size={21} />
                 </Link>
-
               </div>
 
               {/* PROJECT DETAILS */}
-
               <div className="ark-project-details">
-
                 <div className="ark-project-location">
                   <MapPin size={14} />
                   {project.location}
@@ -244,23 +214,15 @@ export default function Projects() {
                   Enquire About a Similar Project
                   <ArrowUpRight size={16} />
                 </Link>
-
               </div>
-
             </article>
-
           ))}
-
         </div>
-
       </section>
 
       {/* BOTTOM CTA */}
-
       <section className="ark-project-cta">
-
         <div>
-
           <span className="ark-eyebrow">
             HAVE A PROJECT IN MIND?
           </span>
@@ -274,7 +236,6 @@ export default function Projects() {
             Tell us about your project and let us help
             you choose the right materials.
           </p>
-
         </div>
 
         <Link
@@ -284,9 +245,7 @@ export default function Projects() {
           Request a Quote
           <ArrowUpRight size={18} />
         </Link>
-
       </section>
-
     </main>
   );
 }

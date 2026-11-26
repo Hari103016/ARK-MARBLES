@@ -1,3 +1,4 @@
+
 import {
   createContext,
   useCallback,
@@ -6,79 +7,178 @@ import {
   useMemo,
   useState,
 } from "react";
+import { supabase } from "../lib/supabase";
 
 const WishlistContext = createContext(null);
-const WISHLIST_STORAGE_KEY = "ark_marbles_wishlist";
-
-function readSavedWishlist() {
-  try {
-    const saved = localStorage.getItem(WISHLIST_STORAGE_KEY);
-    const parsed = saved ? JSON.parse(saved) : [];
-
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
 
 export function WishlistProvider({ children }) {
-  const [items, setItems] = useState(readSavedWishlist);
+  const [items, setItems] = useState([]);
+  const [userId, setUserId] = useState(null);
+  const [loading, setLoading] = useState(true);
 
+  // Detect authenticated user
   useEffect(() => {
-    try {
-      localStorage.setItem(
-        WISHLIST_STORAGE_KEY,
-        JSON.stringify(items)
-      );
-    } catch (error) {
-      console.error("Unable to save wishlist:", error);
-    }
-  }, [items]);
+    let active = true;
 
-  const addToWishlist = useCallback((product) => {
-    if (!product || product.id == null) {
-      throw new Error("A valid product is required.");
-    }
+    async function initialize() {
+      const { data, error } = await supabase.auth.getUser();
 
-    setItems((currentItems) => {
-      const alreadyExists = currentItems.some(
-        (item) => String(item.id) === String(product.id)
-      );
+      if (!active) return;
 
-      if (alreadyExists) {
-        return currentItems;
+      if (error || !data?.user) {
+        setUserId(null);
+        setItems([]);
+        setLoading(false);
+        return;
       }
 
-      return [...currentItems, product];
-    });
-  }, []);
-
-  const removeFromWishlist = useCallback((productId) => {
-    setItems((currentItems) =>
-      currentItems.filter(
-        (item) => String(item.id) !== String(productId)
-      )
-    );
-  }, []);
-
-  const toggleWishlist = useCallback((product) => {
-    if (!product || product.id == null) {
-      throw new Error("A valid product is required.");
+      setUserId(data.user.id);
     }
 
-    setItems((currentItems) => {
-      const exists = currentItems.some(
+    initialize();
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!active) return;
+
+      setUserId(session?.user?.id || null);
+    });
+
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  // Load wishlist for authenticated user
+  useEffect(() => {
+    let active = true;
+
+    async function loadWishlist() {
+      setLoading(true);
+
+      if (!userId) {
+        setItems([]);
+        setLoading(false);
+        return;
+      }
+
+      const { data, error } = await supabase
+        .from("wishlist_items")
+        .select("marble_id, marbles(*)")
+        .eq("user_id", userId);
+
+      if (!active) return;
+
+      if (error) {
+        console.error("Wishlist loading error:", error);
+        setItems([]);
+      } else {
+        setItems(
+          (data || [])
+            .map((row) => row.marbles)
+            .filter(Boolean)
+        );
+      }
+
+      setLoading(false);
+    }
+
+    loadWishlist();
+
+    return () => {
+      active = false;
+    };
+  }, [userId]);
+
+  // Add product
+  const addToWishlist = useCallback(
+    async (product) => {
+      if (!userId) {
+        throw new Error("Please login to save items to your wishlist.");
+      }
+
+      if (!product?.id) {
+        throw new Error("A valid product is required.");
+      }
+
+      const { error } = await supabase
+        .from("wishlist_items")
+        .insert({
+          user_id: userId,
+          marble_id: product.id,
+        });
+
+      if (error && error.code !== "23505") {
+        throw error;
+      }
+
+      setItems((current) => {
+        if (
+          current.some(
+            (item) => String(item.id) === String(product.id)
+          )
+        ) {
+          return current;
+        }
+
+        return [...current, product];
+      });
+    },
+    [userId]
+  );
+
+  // Remove product
+  const removeFromWishlist = useCallback(
+    async (productId) => {
+      if (!userId) return;
+
+      const { error } = await supabase
+        .from("wishlist_items")
+        .delete()
+        .eq("user_id", userId)
+        .eq("marble_id", productId);
+
+      if (error) {
+        console.error("Wishlist removal error:", error);
+        throw error;
+      }
+
+      setItems((current) =>
+        current.filter(
+          (item) => String(item.id) !== String(productId)
+        )
+      );
+    },
+    [userId]
+  );
+
+  // Toggle product
+  const toggleWishlist = useCallback(
+    async (product) => {
+      if (!userId) {
+        throw new Error("Please login to use your wishlist.");
+      }
+
+      if (!product?.id) {
+        throw new Error("A valid product is required.");
+      }
+
+      const exists = items.some(
         (item) => String(item.id) === String(product.id)
       );
 
-      return exists
-        ? currentItems.filter(
-            (item) => String(item.id) !== String(product.id)
-          )
-        : [...currentItems, product];
-    });
-  }, []);
+      if (exists) {
+        await removeFromWishlist(product.id);
+      } else {
+        await addToWishlist(product);
+      }
+    },
+    [items, userId, addToWishlist, removeFromWishlist]
+  );
 
+  // Check product
   const isInWishlist = useCallback(
     (productId) =>
       items.some(
@@ -87,15 +187,27 @@ export function WishlistProvider({ children }) {
     [items]
   );
 
-  const clearWishlist = useCallback(() => {
+  // Clear wishlist
+  const clearWishlist = useCallback(async () => {
+    if (!userId) return;
+
+    const { error } = await supabase
+      .from("wishlist_items")
+      .delete()
+      .eq("user_id", userId);
+
+    if (error) throw error;
+
     setItems([]);
-  }, []);
+  }, [userId]);
 
   const value = useMemo(
     () => ({
       items,
       wishlistItems: items,
       wishlistCount: items.length,
+      loading,
+      userId,
       addToWishlist,
       removeFromWishlist,
       toggleWishlist,
@@ -104,6 +216,8 @@ export function WishlistProvider({ children }) {
     }),
     [
       items,
+      loading,
+      userId,
       addToWishlist,
       removeFromWishlist,
       toggleWishlist,

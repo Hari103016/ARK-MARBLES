@@ -1,739 +1,2499 @@
+/* =========================================
+   ARK MARBLES - CUSTOMER DASHBOARD
+========================================= */
 
-/* =====================================================
-   ARK MARBLES — LUXURY CUSTOMER DASHBOARD
-   ===================================================== */
-
-.customer-dashboard {
-  --customer-green: #d8e7dc;
-  --customer-green-dark: #0a1a13;
-  --customer-green-light: #00d7c6;
-  --customer-gold: #d9b878;
-  --customer-text: #f3f2e9;
-  --customer-muted: #a1b2a7;
-  --customer-border: rgba(166, 190, 169, 0.16);
-  --customer-surface: #0b1b15;
-
-  width: 100%;
-  min-width: 0;
-  padding: 0;
-  color: var(--customer-text);
-  background: transparent;
-  font-family: "Inter", Arial, sans-serif;
-  line-height: 1.6;
-}
-
-.customer-dashboard *,
-.customer-dashboard *::before,
-.customer-dashboard *::after {
+.customer-dashboard,
+.customer-dashboard * {
   box-sizing: border-box;
 }
 
-.customer-dashboard button,
-.customer-dashboard a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* Top bar */
-
-.customer-dashboard .customer-topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-bottom: 25px;
-}
-
-.customer-dashboard .customer-brand {
-  color: var(--customer-green-light);
-  font-size: 17px;
-  font-weight: 850;
-  letter-spacing: 2px;
-  text-decoration: none;
-}
-
-.customer-dashboard .customer-store-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 41px;
-  padding: 9px 14px;
-  border: 1px solid rgba(217, 184, 120, 0.34);
-  border-radius: 7px;
-  background: rgba(217, 184, 120, 0.06);
-  color: var(--customer-gold);
-  font-size: 11px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: background 0.2s ease, border-color 0.2s ease;
-}
-
-.customer-dashboard .customer-store-link:hover {
-  border-color: var(--customer-gold);
-  background: rgba(217, 184, 120, 0.12);
-}
-
-/* Welcome banner */
-
-.customer-dashboard .customer-welcome {
-  position: relative;
-  overflow: hidden;
-  padding: 31px;
-  margin-bottom: 31px;
-  border: 1px solid rgba(217, 184, 120, 0.25);
-  border-radius: 12px;
-  background:
-    radial-gradient(ellipse at 90% 10%, rgba(0, 215, 198, 0.13), transparent 40%),
-    linear-gradient(115deg, #15392b 0%, #0c241b 62%, #0b1b15 100%);
-  color: #fff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
-}
-
-.customer-dashboard .customer-welcome::after {
-  position: absolute;
-  top: -90px;
-  right: -55px;
-  width: 230px;
-  height: 230px;
-  border: 1px solid rgba(217, 184, 120, 0.12);
-  border-radius: 50%;
-  content: "";
-  pointer-events: none;
-  box-shadow:
-    0 0 0 28px rgba(217, 184, 120, 0.025),
-    0 0 0 58px rgba(217, 184, 120, 0.018);
-}
-
-.customer-dashboard .customer-eyebrow {
-  position: relative;
-  z-index: 1;
-  margin: 0 0 10px;
-  color: var(--customer-gold);
-  font-size: 9px;
-  font-weight: 850;
-  letter-spacing: 2px;
-  line-height: 1.7;
-}
-
-.customer-dashboard .customer-welcome h1 {
-  position: relative;
-  z-index: 1;
-  margin: 0 0 11px;
-  color: #fff9ed;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(30px, 3vw, 43px);
-  font-weight: 600;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-}
-
-.customer-dashboard .customer-welcome > p:last-child {
-  position: relative;
-  z-index: 1;
-  max-width: 650px;
-  margin: 0;
-  color: #c4d5ca;
-  font-size: 12px;
-  line-height: 1.9;
-}
-
-/* Section headings */
-
-.customer-dashboard .customer-stats-section,
-.customer-dashboard .customer-account-section,
-.customer-dashboard .customer-recent-section {
-  margin-top: 30px;
-}
-
-.customer-dashboard .customer-section-title-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 13px;
-  margin-bottom: 16px;
-}
-
-.customer-dashboard .customer-section-eyebrow {
-  display: block;
-  margin-bottom: 4px;
-  color: var(--customer-gold);
-  font-size: 9px;
-  font-weight: 850;
-  letter-spacing: 1.7px;
-}
-
-.customer-dashboard .customer-section-heading {
-  margin: 0;
-  color: #f2ead8;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 27px;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.customer-dashboard .customer-refresh-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-height: 36px;
-  padding: 8px 12px;
-  border: 1px solid var(--customer-border);
-  border-radius: 7px;
-  background: #10231b;
-  color: #c8d8ce;
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.customer-dashboard .customer-refresh-button:hover {
-  border-color: rgba(0, 215, 198, 0.4);
-  color: var(--customer-green-light);
-}
-
-.customer-dashboard .customer-refresh-button:disabled {
-  cursor: wait;
-  opacity: 0.65;
-}
-
-/* Statistics */
-
-.customer-dashboard .customer-stats-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 13px;
-}
-
-.customer-dashboard .customer-stat-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  min-width: 0;
-  min-height: 165px;
-  padding: 19px;
-  border: 1px solid var(--customer-border);
-  border-radius: 10px;
-  background: linear-gradient(145deg, #10241b, #0a1712);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.customer-dashboard .customer-stat-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(0, 215, 198, 0.3);
-}
-
-.customer-dashboard .customer-stat-icon {
-  display: grid;
-  place-items: center;
-  width: 43px;
-  height: 43px;
-  margin-bottom: 13px;
-  border: 1px solid rgba(0, 215, 198, 0.18);
-  border-radius: 9px;
-  background: rgba(0, 215, 198, 0.07);
-  color: var(--customer-green-light);
-}
-
-.customer-dashboard .customer-stat-icon-gold {
-  border-color: rgba(217, 184, 120, 0.2);
-  background: rgba(217, 184, 120, 0.08);
-  color: var(--customer-gold);
-}
-
-.customer-dashboard .customer-stat-label {
-  color: var(--customer-muted);
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.customer-dashboard .customer-stat-value {
-  margin-top: 3px;
-  color: #f8f2e3;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 34px;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.customer-dashboard .customer-stat-note {
-  margin-top: 3px;
-  color: #81978a;
-  font-size: 10px;
-}
-
-/* Account shortcut cards */
-
-.customer-dashboard .customer-dashboard-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 13px;
+.customer-dashboard {
   width: 100%;
-}
-
-.customer-dashboard .customer-dashboard-card {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  min-width: 0;
-  min-height: 190px;
-  padding: 19px;
-  border: 1px solid var(--customer-border);
-  border-radius: 10px;
-  background: linear-gradient(145deg, #10241b, #091610);
-  color: var(--customer-text);
-  text-decoration: none;
-  box-shadow: 0 7px 24px rgba(0, 0, 0, 0.1);
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    border-color 0.2s ease,
-    background 0.2s ease;
-}
-
-.customer-dashboard .customer-dashboard-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(0, 215, 198, 0.35);
-  background: linear-gradient(145deg, #153027, #0b1b14);
-  box-shadow: 0 13px 27px rgba(0, 0, 0, 0.2);
-}
-
-.customer-dashboard .customer-dashboard-icon {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 43px;
-  height: 43px;
-  margin-bottom: 14px;
-  border: 1px solid rgba(0, 215, 198, 0.2);
-  border-radius: 9px;
-  background: rgba(0, 215, 198, 0.07);
-  color: var(--customer-green-light);
-}
-
-.customer-dashboard .customer-dashboard-card h3 {
-  margin: 0 0 6px;
-  color: #f2ead8;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-}
-
-.customer-dashboard .customer-dashboard-card p {
+  gap: 18px;
+  padding: 0;
   margin: 0;
-  color: var(--customer-muted);
-  font-size: 11px;
-  line-height: 1.8;
-}
-
-.customer-dashboard .customer-card-arrow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  width: 100%;
-  margin-top: auto;
-  padding-top: 17px;
-  color: var(--customer-green-light);
-  font-size: 10px;
-  font-weight: 750;
-}
-
-/* Recent orders */
-
-.customer-dashboard .customer-view-all {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--customer-green-light);
-  font-size: 11px;
-  font-weight: 750;
-  text-decoration: none;
-}
-
-.customer-dashboard .customer-view-all:hover {
-  color: var(--customer-gold);
-}
-
-.customer-dashboard .customer-recent-orders {
-  overflow: hidden;
-  border: 1px solid var(--customer-border);
-  border-radius: 10px;
-  background: #0a1913;
-}
-
-.customer-dashboard .customer-recent-order {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  min-width: 0;
-  padding: 15px 17px;
-  border-bottom: 1px solid rgba(166, 190, 169, 0.11);
-  transition: background 0.2s ease;
-}
-
-.customer-dashboard .customer-recent-order:hover {
-  background: rgba(0, 215, 198, 0.035);
-}
-
-.customer-dashboard .customer-recent-order:last-child {
-  border-bottom: 0;
-}
-
-.customer-dashboard .customer-recent-order-icon {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 43px;
-  height: 43px;
-  border: 1px solid rgba(0, 215, 198, 0.19);
-  border-radius: 9px;
-  background: rgba(0, 215, 198, 0.06);
-  color: var(--customer-green-light);
-}
-
-.customer-dashboard .customer-recent-order-info {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.customer-dashboard .customer-recent-order-info strong {
-  color: #e9eee5;
-  font-size: 12px;
-  overflow-wrap: anywhere;
-}
-
-.customer-dashboard .customer-recent-order-info > span {
-  color: var(--customer-muted);
-  font-size: 10px;
-}
-
-.customer-dashboard .customer-recent-order-total {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-.customer-dashboard .customer-recent-order-total > strong {
-  color: var(--customer-gold);
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-
-.customer-dashboard .customer-order-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 8px;
-  border: 1px solid transparent;
-  border-radius: 20px;
-  font-size: 9px;
-  font-weight: 750;
-  text-transform: capitalize;
-}
-
-.customer-dashboard .dashboard-status-success {
-  border-color: rgba(76, 211, 141, 0.18);
-  background: rgba(76, 211, 141, 0.1);
-  color: #83e6ae;
-}
-
-.customer-dashboard .dashboard-status-cancelled {
-  border-color: rgba(255, 125, 115, 0.18);
-  background: rgba(255, 125, 115, 0.1);
-  color: #ffaaa1;
-}
-
-.customer-dashboard .dashboard-status-shipped {
-  border-color: rgba(92, 176, 255, 0.18);
-  background: rgba(92, 176, 255, 0.1);
-  color: #9bceff;
-}
-
-.customer-dashboard .dashboard-status-processing {
-  border-color: rgba(217, 184, 120, 0.2);
-  background: rgba(217, 184, 120, 0.1);
-  color: #efd094;
-}
-
-.customer-dashboard .dashboard-status-pending {
-  border-color: rgba(192, 190, 153, 0.2);
-  background: rgba(192, 190, 153, 0.08);
-  color: #d7d0a3;
-}
-
-.customer-dashboard .customer-order-open {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--customer-border);
-  border-radius: 7px;
-  color: var(--customer-green-light);
-  text-decoration: none;
-  transition: border-color 0.2s ease, background 0.2s ease;
-}
-
-.customer-dashboard .customer-order-open:hover {
-  border-color: var(--customer-green-light);
-  background: rgba(0, 215, 198, 0.08);
-}
-
-/* Loading and empty states */
-
-.customer-dashboard .customer-recent-state,
-.customer-dashboard .customer-recent-empty {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 10px;
-  min-height: 200px;
-  padding: 25px;
-  border: 1px solid var(--customer-border);
-  border-radius: 10px;
-  background: linear-gradient(145deg, #10221a, #091610);
-  color: var(--customer-muted);
-  text-align: center;
-  font-size: 12px;
-}
-
-.customer-dashboard .customer-recent-empty-icon {
-  display: grid;
-  place-items: center;
-  width: 57px;
-  height: 57px;
-  border: 1px solid rgba(217, 184, 120, 0.25);
-  border-radius: 50%;
-  background: rgba(217, 184, 120, 0.08);
-  color: var(--customer-gold);
-}
-
-.customer-dashboard .customer-recent-empty h3 {
-  margin: 3px 0 0;
-  color: #f2ead8;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 23px;
-}
-
-.customer-dashboard .customer-recent-empty p {
-  margin: 0;
-  line-height: 1.8;
-}
-
-.customer-dashboard .customer-empty-shop-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin-top: 7px;
-  color: var(--customer-green-light);
-  font-weight: 750;
-  text-decoration: none;
-}
-
-.customer-dashboard .customer-empty-shop-link:hover {
-  color: var(--customer-gold);
-}
-
-/* Errors */
-
-.customer-dashboard .customer-dashboard-alert {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 22px;
-  padding: 13px 15px;
-  border: 1px solid rgba(255, 125, 115, 0.27);
-  border-radius: 8px;
-  background: rgba(95, 30, 26, 0.2);
-  color: #ffb0a7;
-  font-size: 12px;
-}
-
-.customer-dashboard .customer-dashboard-alert span {
-  flex: 1;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.customer-dashboard .customer-dashboard-alert button {
-  border: 1px solid rgba(255, 125, 115, 0.25);
-  border-radius: 5px;
-  padding: 6px 9px;
   background: transparent;
-  color: #ffb0a7;
-  font-size: 11px;
-  font-weight: 800;
+  color: #f5f5f5;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+/* =========================================
+   PROFILE CARD
+========================================= */
+
+.customer-profile-card {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 22px;
+  background: #111111;
+  border: 1px solid #292929;
+  border-radius: 10px;
+}
+
+.customer-profile-avatar {
+  width: 68px;
+  height: 68px;
+  flex: 0 0 68px;
+  display: grid;
+  place-items: center;
+  background: #c9a96a;
+  color: #111111;
+  border: 1px solid #d8b975;
+  border-radius: 50%;
+}
+
+.customer-profile-avatar svg {
+  color: #111111;
+}
+
+.customer-profile-divider {
+  display: none;
+}
+
+.customer-profile-details {
+  min-width: 0;
+  flex: 1;
+}
+
+.customer-profile-details h2 {
+  margin: 0 0 5px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #e5c27b;
+}
+
+.customer-profile-details p {
+  margin: 0;
+  font-size: 14px;
+  color: #cccccc;
+  overflow-wrap: anywhere;
+}
+
+.customer-edit-profile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid #c9a96a;
+  border-radius: 30px;
+  background: transparent;
+  color: #e5c27b;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.customer-edit-profile:hover {
+  background: #c9a96a;
+  color: #111111;
+}
+
+/* =========================================
+   DASHBOARD STATS
+========================================= */
+
+.customer-stats-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.customer-stat-card {
+  min-width: 0;
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  padding: 14px;
+  background: #111111;
+  border: 1px solid #303030;
+  border-radius: 10px;
+  color: #c9a96a;
+  transition: border-color 0.2s ease;
+}
+
+.customer-stat-card:hover {
+  border-color: #c9a96a;
+}
+
+.customer-stat-card > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.customer-stat-card strong {
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.customer-stat-card span {
+  margin-top: 3px;
+  color: #bdbdbd;
+  font-size: 13px;
+}
+
+/* =========================================
+   DASHBOARD SHORTCUT CARDS
+========================================= */
+
+.customer-dashboard-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+}
+
+.customer-dashboard-card {
+  min-width: 0;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px;
+  background: #111111;
+  border: 1px solid #303030;
+  border-radius: 10px;
+  color: #ffffff;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.customer-dashboard-card:hover {
+  background: #181818;
+  border-color: #c9a96a;
+  transform: translateY(-2px);
+}
+
+.customer-dashboard-icon {
+  flex: 0 0 34px;
+  width: 34px;
+  color: #c9a96a;
+}
+
+.customer-dashboard-card-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.customer-dashboard-card h3 {
+  margin: 0 0 4px;
+  color: #e5c27b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.customer-dashboard-card p {
+  margin: 0;
+  color: #bdbdbd;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.customer-card-arrow {
+  flex: 0 0 18px;
+  width: 18px;
+  color: #c9a96a;
+}
+
+.customer-dashboard-card-disabled {
+  cursor: default;
+}
+
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+
+.customer-dashboard-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #151515;
+  border: 1px solid #704444;
+  border-radius: 8px;
+  color: #ffaaaa;
+  font-size: 13px;
+}
+
+.customer-dashboard-alert span {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.customer-dashboard-alert button {
+  padding: 7px 12px;
+  border: 1px solid #704444;
+  border-radius: 6px;
+  background: transparent;
+  color: #ffaaaa;
   cursor: pointer;
 }
 
-/* Footer */
-
-.customer-dashboard .customer-dashboard-footer {
-  margin-top: 29px;
-  padding: 18px 0 4px;
-  border-top: 1px solid var(--customer-border);
-  color: #83968a;
-  font-size: 10px;
-  letter-spacing: 0.3px;
-  text-align: center;
-}
-
-/* Animations and focus */
-
-.customer-dashboard .customer-spin {
-  animation: customer-dashboard-rotate 0.8s linear infinite;
-}
-
-@keyframes customer-dashboard-rotate {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.customer-dashboard a:focus-visible,
-.customer-dashboard button:focus-visible {
-  outline: 2px solid var(--customer-gold);
-  outline-offset: 3px;
-}
-
-/* Tablet */
+/* =========================================
+   TABLET
+========================================= */
 
 @media (max-width: 1100px) {
-  .customer-dashboard .customer-dashboard-grid {
+  .customer-dashboard-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .customer-dashboard .customer-stat-card {
-    padding: 15px;
+  .customer-profile-card {
+    padding: 18px;
+  }
+
+  .customer-dashboard-card {
+    padding: 12px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+  .customer-dashboard {
+    gap: 12px;
+  }
+
+  .customer-profile-card {
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .customer-profile-avatar {
+    width: 55px;
+    height: 55px;
+    flex-basis: 55px;
+  }
+
+  .customer-profile-avatar svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .customer-profile-details h2 {
+    font-size: 18px;
+  }
+
+  .customer-profile-details p {
+    font-size: 12px;
+  }
+
+  .customer-edit-profile {
+    padding: 9px 13px;
+    font-size: 12px;
+  }
+
+  .customer-stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .customer-stat-card {
+    min-height: 70px;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px 4px;
+  }
+
+  .customer-stat-card svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .customer-stat-card strong {
+    font-size: 19px;
+  }
+
+  .customer-stat-card span {
+    font-size: 11px;
+  }
+
+  .customer-stat-card > div {
+    align-items: center;
+  }
+
+  .customer-dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .customer-dashboard-card {
+    min-height: 65px;
+    padding: 10px 13px;
+    gap: 12px;
+  }
+
+  .customer-dashboard-icon {
+    width: 28px;
+    flex-basis: 30px;
+  }
+
+  .customer-dashboard-card h3 {
+    font-size: 14px;
+  }
+
+  .customer-dashboard-card p {
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 390px) {
+  .customer-profile-card {
+    padding: 12px;
+  }
+
+  .customer-edit-profile {
+    padding: 8px 11px;
+  }
+}
+/* ===== FINAL DASHBOARD OVERRIDES ===== */
+
+.customer-dashboard {
+  background: transparent !important;
+  gap: 14px !important;
+}
+
+/* Compact profile card - horizontal layout */
+.customer-dashboard .customer-profile-card {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 18px !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 18px 22px !important;
+  background: #111111 !important;
+  border: 1px solid #292929 !important;
+}
+
+.customer-dashboard .customer-profile-avatar {
+  width: 64px !important;
+  height: 64px !important;
+  flex: 0 0 64px !important;
+  margin: 0 !important;
+}
+
+.customer-dashboard .customer-profile-divider {
+  display: none !important;
+}
+
+.customer-dashboard .customer-profile-details {
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+
+.customer-dashboard .customer-profile-details h2 {
+  margin: 0 0 5px !important;
+  font-size: 22px !important;
+  color: #d4af70 !important;
+}
+
+.customer-dashboard .customer-profile-details p {
+  margin: 0 !important;
+  font-size: 14px !important;
+  color: #cccccc !important;
+}
+
+.customer-dashboard .customer-edit-profile {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  padding: 9px 16px !important;
+  background: #111111 !important;
+  color: #d4af70 !important;
+}
+
+/* Stats - REMOVE MAROON */
+.customer-dashboard .customer-stats-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+.customer-dashboard .customer-stat-card {
+  min-height: 75px !important;
+  height: 75px !important;
+  padding: 10px 16px !important;
+  background: #111111 !important;
+  background-image: none !important;
+  border: 1px solid #292929 !important;
+  border-radius: 9px !important;
+  color: #d4af70 !important;
+}
+
+.customer-dashboard .customer-stat-card strong {
+  color: #ffffff !important;
+  font-size: 23px !important;
+}
+
+.customer-dashboard .customer-stat-card span {
+  color: #bdbdbd !important;
+  font-size: 12px !important;
+}
+
+/* Smaller dashboard cards */
+.customer-dashboard .customer-dashboard-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+
+.customer-dashboard .customer-dashboard-card {
+  min-height: 70px !important;
+  height: auto !important;
+  padding: 11px 14px !important;
+  gap: 12px !important;
+  background: #111111 !important;
+  background-image: none !important;
+  border: 1px solid #292929 !important;
+  border-radius: 9px !important;
+}
+
+.customer-dashboard .customer-dashboard-card:hover {
+  background: #181818 !important;
+  border-color: #c9a96a !important;
+  transform: translateY(-1px) !important;
+}
+
+.customer-dashboard .customer-dashboard-icon {
+  width: 30px !important;
+  height: 30px !important;
+  flex: 0 0 30px !important;
+  color: #d4af70 !important;
+}
+
+.customer-dashboard .customer-dashboard-card h3 {
+  font-size: 15px !important;
+  color: #d4af70 !important;
+  margin: 0 0 3px !important;
+}
+
+.customer-dashboard .customer-dashboard-card p {
+  font-size: 12px !important;
+  color: #bbbbbb !important;
+  margin: 0 !important;
+}
+
+.customer-dashboard .customer-card-arrow {
+  width: 17px !important;
+  color: #d4af70 !important;
+}
+
+/* Remove any inherited green background */
+.customer-dashboard,
+.customer-dashboard > section {
+  background-color: transparent !important;
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+  .customer-dashboard .customer-dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
 
 /* Mobile */
-
-@media (max-width: 640px) {
-  .customer-dashboard .customer-topbar {
-    align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 19px;
+@media (max-width: 700px) {
+  .customer-dashboard .customer-profile-card {
+    flex-wrap: wrap !important;
+    padding: 14px !important;
   }
 
-  .customer-dashboard .customer-brand {
-    font-size: 15px;
-  }
-
-  .customer-dashboard .customer-store-link {
-    padding: 8px 10px;
-    font-size: 10px;
-  }
-
-  .customer-dashboard .customer-welcome {
-    padding: 23px 19px;
-    margin-bottom: 24px;
-  }
-
-  .customer-dashboard .customer-welcome h1 {
-    font-size: 30px;
-  }
-
-  .customer-dashboard .customer-section-heading {
-    font-size: 24px;
+  .customer-dashboard .customer-edit-profile {
+    margin-left: auto !important;
   }
 
   .customer-dashboard .customer-stats-grid {
+    gap: 7px !important;
+  }
+
+  .customer-dashboard .customer-stat-card {
+    height: 70px !important;
+    min-height: 70px !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+  }
+
+  .customer-dashboard .customer-stat-card svg {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  .customer-dashboard .customer-stat-card > div {
+    align-items: center !important;
+  }
+
+  .customer-dashboard .customer-stat-card strong {
+    font-size: 18px !important;
+  }
+
+  .customer-dashboard .customer-stat-card span {
+    font-size: 10px !important;
+  }
+
+  .customer-dashboard .customer-dashboard-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+/* ===== ACCOUNT DASHBOARD GAP FIX ===== */
+
+.customer-dashboard {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  gap: 16px;
+}
+
+/* Profile card */
+.customer-profile-card {
+  min-height: 88px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Statistics */
+.customer-stats-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.customer-stat-card {
+  min-height: 65px;
+  padding: 10px 15px;
+}
+
+/* Shortcut cards */
+.customer-dashboard-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+
+.customer-dashboard-card {
+  min-height: 62px;
+  padding: 10px 16px;
+  gap: 12px;
+}
+
+/* Reduce icon size */
+.customer-dashboard-icon {
+  width: 30px;
+  height: 30px;
+  flex-basis: 30px;
+}
+
+/* Compact text */
+.customer-dashboard-card h3 {
+  font-size: 16px;
+  margin-bottom: 2px;
+}
+
+.customer-dashboard-card p {
+  font-size: 13px;
+}
+
+/* Main account area must not artificially limit width */
+.lux-account-main {
+  min-width: 0;
+  width: calc(100% - 310px);
+}
+
+.lux-account-content {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+
+/* Remove unwanted excess space */
+.lux-account-layout,
+.lux-account-main,
+.lux-account-content {
+  overflow-x: hidden;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .customer-dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .customer-profile-card {
+    flex-wrap: wrap;
+  }
+
+  .customer-stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .customer-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lux-account-main {
+    width: 100%;
+  }
+}
+/* Dashboard fills the available page area */
+.customer-dashboard {
+  width: 100%;
+  min-width: 0;
+  min-height: calc(100vh - 220px);
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  box-sizing: border-box;
+}
+
+/* Profile section */
+.customer-profile-card {
+  min-height: 140px;
+  padding: 25px 30px;
+}
+
+/* Statistics cards - slightly taller */
+.customer-stats-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.customer-stat-card {
+  min-height: 120px;
+}
+
+/* Main dashboard cards - fill more space */
+.customer-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  flex: 1;
+}
+
+/* Increase shortcut card size */
+.customer-dashboard-card {
+  min-height: 120px;
+  padding: 24px 25px;
+  gap: 22px;
+}
+
+/* Icons */
+.customer-dashboard-icon {
+  flex: 0 0 45px;
+  width: 45px;
+  height: 45px;
+}
+
+/* Card text */
+.customer-dashboard-card h3 {
+  font-size: 21px;
+}
+
+.customer-dashboard-card p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 1050px) {
+  .customer-dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .customer-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .customer-dashboard-card {
+    min-height: 90px;
+    padding: 16px;
+  }
+
+  .customer-dashboard-card h3 {
+    font-size: 17px;
+  }
+
+  .customer-dashboard-card p {
+    font-size: 14px;
+  }
+}
+/* Dashboard shortcut grid */
+.customer-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+/* Compact, balanced shortcut cards */
+.customer-dashboard-card {
+  min-height: 85px;
+  height: 85px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 1px solid #292929;
+  border-radius: 10px;
+  background: #111111;
+  color: #f5f5f5;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.customer-dashboard-card:hover {
+  border-color: #c9a45c;
+  background: #151515;
+}
+
+/* Icons */
+.customer-dashboard-icon {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  color: #c9a45c;
+}
+
+/* Text */
+.customer-dashboard-card-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.customer-dashboard-card h3 {
+  margin: 0 0 4px;
+  color: #d6b16a;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.customer-dashboard-card p {
+  margin: 0;
+  color: #bdbdbd;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.customer-card-arrow {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  color: #c9a45c;
+}
+
+/* Statistics cards */
+.customer-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.customer-stat-card {
+  min-height: 85px;
+  height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 12px;
+  background: #111111;
+  border: 1px solid #292929;
+  border-radius: 10px;
+  color: #c9a45c;
+  box-sizing: border-box;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .customer-dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .customer-dashboard-grid {
     grid-template-columns: 1fr;
     gap: 10px;
   }
 
-  .customer-dashboard .customer-stat-card {
-    display: grid;
-    grid-template-columns: 43px minmax(0, 1fr);
-    grid-template-rows: auto auto auto;
-    column-gap: 13px;
-    align-items: center;
-    min-height: 0;
+  .customer-dashboard-card {
+    height: 75px;
+    min-height: 75px;
+    padding: 12px 15px;
+  }
+
+  .customer-dashboard-card h3 {
+    font-size: 15px;
+  }
+
+  .customer-dashboard-card p {
+    font-size: 12px;
+  }
+
+  .customer-stats-grid {
+    gap: 8px;
+  }
+
+  .customer-stat-card {
+    height: 75px;
+    min-height: 75px;
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+/* Card headings */
+.customer-dashboard-card h3 {
+  margin: 0 0 5px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #d6b16a;
+}
+
+/* Card descriptions */
+.customer-dashboard-card p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #c8c8c8;
+}
+
+/* Shortcut icons */
+.customer-dashboard-icon {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+}
+
+/* Arrow */
+.customer-card-arrow {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+}
+.customer-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+
+.customer-dashboard-card {
+  min-height: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 22px;
+  border: 1px solid #292929;
+  border-radius: 10px;
+  background: #111111;
+  color: #f5f5f5;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: 0.2s ease;
+}
+
+.customer-dashboard-card:hover {
+  border-color: #c9a45c;
+  background: #151515;
+}
+
+.customer-dashboard-icon {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  color: #c9a45c;
+}
+
+.customer-dashboard-card-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.customer-dashboard-card h3 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #d6b16a;
+}
+
+.customer-dashboard-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #c5c5c5;
+}
+
+.customer-card-arrow {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  color: #c9a45c;
+}
+/* Dashboard shortcut grid */
+.customer-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  align-items: stretch;
+}
+
+/* Shortcut cards */
+.customer-dashboard-card {
+  min-height: 105px;
+  height: 105px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+
+  border: 1px solid #292929;
+  border-radius: 10px;
+  background: #111111;
+
+  color: #f5f5f5;
+  text-decoration: none;
+  box-sizing: border-box;
+
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.customer-dashboard-card:hover {
+  border-color: #c9a45c;
+  background: #151515;
+}
+
+/* Icons */
+.customer-dashboard-icon {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  color: #c9a45c;
+}
+
+/* Card text */
+.customer-dashboard-card-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.customer-dashboard-card h3 {
+  margin: 0 0 6px;
+  color: #e2b968;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.customer-dashboard-card p {
+  margin: 0;
+  color: #d0d0d0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.customer-card-arrow {
+  flex: 0 0 20px;
+  width: 20px;
+  color: #c9a45c;
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+  .customer-dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+  .customer-dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .customer-dashboard-card {
+    height: 90px;
+    min-height: 90px;
+    padding: 16px;
+  }
+
+  .customer-dashboard-card h3 {
+    font-size: 17px;
+  }
+
+  .customer-dashboard-card p {
+    font-size: 14px;
+  }
+}
+/* ===== Dashboard shortcut cards: compact height, larger text ===== */
+
+.customer-dashboard-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.customer-dashboard-card {
+  min-height: 105px;
+  padding: 16px 20px;
+  gap: 18px;
+  border-radius: 10px;
+}
+
+.customer-dashboard-icon {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+}
+
+.customer-dashboard-card-copy h3 {
+  font-size: 20px;
+  line-height: 1.35;
+  margin-bottom: 5px;
+}
+
+.customer-dashboard-card-copy p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.customer-card-arrow {
+  width: 22px;
+  height: 22px;
+}
+
+/* Statistics cards */
+.customer-stats-grid {
+  gap: 12px;
+}
+
+.customer-stat-card {
+  min-height: 72px;
+  padding: 12px 16px;
+  gap: 18px;
+}
+
+.customer-stat-card > svg {
+  width: 35px;
+  height: 35px;
+}
+
+.customer-stat-card strong {
+  font-size: 27px;
+}
+
+.customer-stat-card span {
+  font-size: 15px;
+}
+
+/* Responsive */
+@media (max-width: 1050px) {
+  .customer-dashboard-card {
+    min-height: 95px;
     padding: 14px;
+    gap: 12px;
   }
 
-  .customer-dashboard .customer-stat-icon {
-    grid-row: 1 / 4;
-    margin: 0;
+  .customer-dashboard-card-copy h3 {
+    font-size: 18px;
   }
 
-  .customer-dashboard .customer-stat-label,
-  .customer-dashboard .customer-stat-value,
-  .customer-dashboard .customer-stat-note {
-    grid-column: 2;
+  .customer-dashboard-card-copy p {
+    font-size: 14px;
   }
+}
 
-  .customer-dashboard .customer-stat-value {
-    font-size: 27px;
-  }
-
-  .customer-dashboard .customer-dashboard-grid {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 700px) {
+  .customer-dashboard-grid {
+    grid-template-columns: 1fr;
     gap: 10px;
+  }
+
+  .customer-dashboard-card {
+    min-height: 80px;
+    padding: 14px 16px;
+  }
+
+  .customer-dashboard-card-copy h3 {
+    font-size: 17px;
+  }
+
+  .customer-dashboard-card-copy p {
+    font-size: 14px;
+  }
+}
+/* Increase dashboard shortcut card text */
+.customer-dashboard .customer-dashboard-card h3 {
+  font-size: 23px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+}
+
+.customer-dashboard .customer-dashboard-card p {
+  font-size: 17px !important;
+  line-height: 1.6 !important;
+}
+
+/* Increase shortcut card icons */
+.customer-dashboard .customer-dashboard-icon {
+  width: 42px !important;
+  height: 42px !important;
+}
+
+/* Increase statistics text */
+.customer-dashboard .customer-stat-value,
+.customer-dashboard .customer-stat-card strong {
+  font-size: 30px !important;
+}
+
+.customer-dashboard .customer-stat-label,
+.customer-dashboard .customer-stat-card span {
+  font-size: 16px !important;
+}
+
+/* Increase profile name */
+.customer-dashboard .customer-profile-card h2 {
+  font-size: 28px !important;
+}
+
+/* Keep cards compact */
+.customer-dashboard .customer-dashboard-card {
+  height: 100px !important;
+  min-height: 100px !important;
+  padding: 16px 20px !important;
+}
+
+/* FIX UNEVEN VERTICAL SPACE BETWEEN DASHBOARD CARDS */
+
+.customer-dashboard .customer-dashboard-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  align-content: start !important;
+  align-items: stretch !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+/* Each shortcut card */
+.customer-dashboard .customer-dashboard-card {
+  height: 100px !important;
+  min-height: 100px !important;
+  max-height: 100px !important;
+  margin: 0 !important;
+}
+
+/* Prevent grid rows from expanding */
+.customer-dashboard .customer-dashboard-grid {
+  grid-auto-rows: 100px !important;
+}
+
+/* Remove extra spacing from dashboard sections */
+.customer-dashboard {
+  height: auto !important;
+  min-height: 0 !important;
+  align-content: start !important;
+  justify-content: start !important;
+}
+
+/* Remove unnecessary margins */
+.customer-dashboard .customer-dashboard-card:nth-child(n) {
+  margin-bottom: 0 !important;
+}
+
+/* Tablet */
+@media (max-width: 1050px) {
+  .customer-dashboard .customer-dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-rows: 100px !important;
+  }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .customer-dashboard .customer-dashboard-grid {
+    grid-template-columns: 1fr !important;
+    grid-auto-rows: auto !important;
   }
 
   .customer-dashboard .customer-dashboard-card {
-    min-height: 160px;
-    padding: 18px;
+    min-height: 85px !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+}
+/* Increase dashboard shortcut card size */
+.customer-dashboard .customer-dashboard-card {
+  height: 125px !important;
+  min-height: 125px !important;
+  max-height: 125px !important;
+  padding: 22px 26px !important;
+}
+
+/* Increase spacing between cards */
+.customer-dashboard .customer-dashboard-grid {
+  gap: 16px !important;
+  grid-auto-rows: 125px !important;
+}
+
+/* Better alignment inside cards */
+.customer-dashboard .customer-dashboard-card {
+  display: flex !important;
+  align-items: center !important;
+  gap: 18px !important;
+}
+
+/* Slightly larger icons */
+.customer-dashboard .customer-dashboard-icon {
+  width: 46px !important;
+  height: 46px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Keep responsive on mobile */
+@media (max-width: 700px) {
+  .customer-dashboard .customer-dashboard-card {
+    height: auto !important;
+    min-height: 100px !important;
+    max-height: none !important;
+    padding: 18px !important;
   }
 
-  .customer-dashboard .customer-recent-order {
-    flex-wrap: wrap;
-    gap: 10px;
-    padding: 13px;
-  }
-
-  .customer-dashboard .customer-recent-order-info {
-    flex-basis: calc(100% - 60px);
-  }
-
-  .customer-dashboard .customer-recent-order-total {
-    align-items: flex-start;
-    margin-left: 53px;
-  }
-
-  .customer-dashboard .customer-order-open {
-    margin-left: auto;
-  }
-
-  .customer-dashboard .customer-dashboard-footer {
-    margin-top: 23px;
+  .customer-dashboard .customer-dashboard-grid {
+    grid-auto-rows: auto !important;
   }
 }
 
-@media (max-width: 370px) {
-  .customer-dashboard .customer-topbar {
-    flex-direction: column;
+/* ==========================================
+   CUSTOMER DASHBOARD - MOBILE RESPONSIVE
+   DESKTOP/LAPTOP STYLES UNCHANGED
+   ========================================== */
+
+@media screen and (max-width: 768px) {
+
+  .customer-dashboard {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    box-sizing: border-box;
   }
 
-  .customer-dashboard .customer-section-title-row {
-    align-items: flex-start;
+  /* PROFILE CARD */
+  .customer-profile-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    width: 100%;
+    box-sizing: border-box;
   }
 
-  .customer-dashboard .customer-refresh-button {
+  .customer-profile-avatar {
     flex-shrink: 0;
   }
+
+  .customer-profile-avatar svg {
+    width: 35px;
+    height: 35px;
+  }
+
+  .customer-profile-divider {
+    display: none;
+  }
+
+  .customer-profile-details {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .customer-profile-details h2 {
+    font-size: 20px;
+    word-break: break-word;
+  }
+
+  .customer-profile-details p {
+    font-size: 13px;
+    word-break: break-word;
+  }
+
+  .customer-edit-profile {
+    width: 100%;
+    justify-content: center;
+    min-height: 42px;
+    box-sizing: border-box;
+  }
+
+  /* ERROR ALERT */
+  .customer-dashboard-alert {
+    width: 100%;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px;
+  }
+
+  /* STATISTICS */
+  .customer-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+  }
+
+  .customer-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .customer-stat-card svg {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+  }
+
+  .customer-stat-card strong {
+    font-size: 23px;
+  }
+
+  .customer-stat-card span {
+    font-size: 13px;
+  }
+
+  /* SHORTCUT CARDS */
+  .customer-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+  }
+
+  .customer-dashboard-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 15px;
+    min-width: 0;
+    min-height: 155px;
+    box-sizing: border-box;
+  }
+
+  .customer-dashboard-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+
+  .customer-dashboard-card-copy {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .customer-dashboard-card-copy h3 {
+    font-size: 16px;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+  }
+
+  .customer-dashboard-card-copy p {
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+  }
+
+  .customer-card-arrow {
+    width: 20px;
+    height: 20px;
+    align-self: flex-end;
+  }
+
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .customer-dashboard *,
-  .customer-dashboard *::before,
-  .customer-dashboard *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+
+/* ==========================================
+   SMALL MOBILE
+   ========================================== */
+
+@media screen and (max-width: 480px) {
+
+  .customer-profile-card {
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .customer-profile-details h2 {
+    font-size: 18px;
+  }
+
+  .customer-profile-details p {
+    font-size: 12px;
+  }
+
+  .customer-stats-grid {
+    gap: 10px;
+  }
+
+  .customer-stat-card {
+    padding: 13px;
+    gap: 9px;
+  }
+
+  .customer-stat-card svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .customer-stat-card strong {
+    font-size: 21px;
+  }
+
+  .customer-stat-card span {
+    font-size: 12px;
+  }
+
+  .customer-dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .customer-dashboard-card {
+    min-height: 150px;
+    padding: 15px 12px;
+    gap: 12px;
+  }
+
+  .customer-dashboard-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .customer-dashboard-card-copy h3 {
+    font-size: 14px;
+  }
+
+  .customer-dashboard-card-copy p {
+    font-size: 12px;
+  }
+
+}
+
+
+/* ==========================================
+   EXTRA SMALL MOBILE
+   ========================================== */
+
+@media screen and (max-width: 360px) {
+
+  .customer-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .customer-stat-card {
+    padding: 10px;
+    gap: 7px;
+  }
+
+  .customer-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .customer-dashboard-card {
+    min-height: 120px;
+    flex-direction: row;
+    align-items: center;
+    padding: 16px;
+  }
+
+  .customer-dashboard-card-copy {
+    flex: 1;
+  }
+
+  .customer-card-arrow {
+    align-self: center;
+  }
+
+}
+
+/* ==========================================
+   MOBILE FIX - ALWAYS 2 SHORTCUT CARDS
+   ========================================== */
+
+@media screen and (max-width: 768px) {
+
+  .customer-dashboard .customer-dashboard-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+
+  .customer-dashboard .customer-dashboard-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 145px !important;
+    padding: 15px !important;
+    box-sizing: border-box !important;
+  }
+
+  .customer-dashboard .customer-dashboard-card-copy {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .customer-dashboard .customer-dashboard-card-copy h3 {
+    font-size: 15px !important;
+    line-height: 1.4 !important;
+  }
+
+  .customer-dashboard .customer-dashboard-card-copy p {
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+  }
+
+  .customer-dashboard .customer-dashboard-icon {
+    width: 30px !important;
+    height: 30px !important;
+  }
+
+  .customer-dashboard .customer-card-arrow {
+    align-self: flex-end !important;
+  }
+
+}
+
+
+/* SMALL MOBILE - STILL TWO CARDS */
+
+@media screen and (max-width: 480px) {
+
+  .customer-dashboard .customer-dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .customer-dashboard .customer-dashboard-card {
+    min-height: 140px !important;
+    padding: 12px !important;
+  }
+
+}
+
+
+/* VERY SMALL MOBILE - STILL TWO CARDS */
+
+@media screen and (max-width: 360px) {
+
+  .customer-dashboard .customer-dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+}
+
+/* MOBILE STATISTICS CARD ALIGNMENT FIX */
+
+@media screen and (max-width: 768px) {
+
+  .customer-dashboard .customer-stats-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    align-items: stretch !important;
+  }
+
+  .customer-dashboard .customer-stat-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+    min-height: 115px !important;
+    padding: 14px 8px !important;
+    box-sizing: border-box !important;
+  }
+
+  .customer-dashboard .customer-stat-card > svg {
+    width: 25px !important;
+    height: 25px !important;
+    margin: 0 !important;
+  }
+
+  .customer-dashboard .customer-stat-card > div {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 3px !important;
+    min-width: 0 !important;
+  }
+
+  .customer-dashboard .customer-stat-card strong {
+    font-size: 26px !important;
+    line-height: 1.1 !important;
+  }
+
+  .customer-dashboard .customer-stat-card span {
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+    overflow-wrap: break-word !important;
+  }
+
+}
+/* =========================================
+   FORCE COMPACT MOBILE ACCOUNT CARDS
+   DESKTOP / LAPTOP UNCHANGED
+========================================= */
+
+@media screen and (max-width: 480px) {
+
+  .customer-dashboard-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: start !important;
+    gap: 8px !important;
+  }
+
+  .customer-dashboard-grid .customer-dashboard-card {
+    box-sizing: border-box !important;
+
+    height: 115px !important;
+    min-height: 115px !important;
+    max-height: 115px !important;
+
+    padding: 9px !important;
+    margin: 0 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+
+    gap: 5px !important;
+    overflow: hidden !important;
+  }
+
+  .customer-dashboard-grid .customer-dashboard-icon {
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+  }
+
+  .customer-dashboard-grid .customer-dashboard-card-copy {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+
+  .customer-dashboard-grid .customer-dashboard-card-copy h3 {
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    margin: 0 0 3px !important;
+  }
+
+  .customer-dashboard-grid .customer-dashboard-card-copy p {
+    font-size: 9px !important;
+    line-height: 1.3 !important;
+    margin: 0 !important;
+  }
+
+  .customer-dashboard-grid .customer-card-arrow {
+    width: 13px !important;
+    height: 13px !important;
+    margin-top: auto !important;
+    align-self: flex-end !important;
+  }
+
+  /* TERMS CARD */
+  .customer-dashboard-grid .customer-dashboard-card:last-child {
+    grid-column: 1 / -1 !important;
+    height: 90px !important;
+    min-height: 90px !important;
+    max-height: 90px !important;
+  }
+}
+
+/* EXTRA SMALL SCREEN */
+@media screen and (max-width: 360px) {
+
+  .customer-dashboard-grid .customer-dashboard-card {
+    height: 105px !important;
+    min-height: 105px !important;
+    max-height: 105px !important;
+    padding: 8px !important;
+  }
+
+  .customer-dashboard-grid .customer-dashboard-card-copy h3 {
+    font-size: 10px !important;
+  }
+
+  .customer-dashboard-grid .customer-dashboard-card-copy p {
+    font-size: 8px !important;
+  }
+}
+@media screen and (max-width: 480px) {
+
+  .customer-dashboard-grid .customer-dashboard-card-copy h3 {
+    font-size: 13px !important;
+    line-height: 1.3 !important;
+  }
+
+  .customer-dashboard-grid .customer-dashboard-card-copy p {
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+
+}
+/* ==========================================
+   MOBILE ACCOUNT PAGE - COMPACT LAYOUT
+   ========================================== */
+
+.customer-dashboard-group {
+  display: contents;
+}
+
+.customer-dashboard-group-title {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .customer-dashboard {
+    gap: 14px;
+  }
+
+  /* Profile section */
+  .customer-profile-card {
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px 12px;
+    padding: 14px;
+    border-color: rgba(232, 184, 63, 0.38);
+    border-radius: 15px;
+  }
+
+  .customer-profile-avatar {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .customer-profile-divider {
+    display: none;
+  }
+
+  .customer-profile-details {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .customer-edit-profile {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 0;
+    min-height: 43px;
+    border-radius: 11px;
+  }
+
+  /* Three stats cards in one row */
+  .customer-stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .customer-stat-card {
+    min-height: 78px;
+    border-color: rgba(232, 184, 63, 0.22);
+    border-radius: 13px;
+    background: #171717;
+  }
+
+  /* Grouped account lists */
+  .customer-dashboard-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    padding: 0;
+  }
+
+  .customer-dashboard-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .customer-dashboard-group-title {
+    display: block;
+    margin: 0 0 1px;
+    color: #e8b83f;
+    font-size: 14px;
+    font-weight: 750;
+    letter-spacing: 0.25px;
+  }
+
+  /* Compact list rows */
+  .customer-dashboard-card {
+    min-height: 55px;
+    gap: 13px;
+    padding: 10px 13px;
+    border-color: rgba(255, 255, 255, 0.09);
+    border-radius: 12px;
+    background: #171717;
+  }
+
+  .customer-dashboard-icon {
+    width: 21px;
+    height: 21px;
+    flex: 0 0 21px;
+    color: #e8b83f;
+  }
+
+  .customer-dashboard-card-copy {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .customer-dashboard-card h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 650;
+  }
+
+  .customer-dashboard-card p {
+    display: none;
+  }
+
+  .customer-card-arrow {
+    width: 17px;
+    height: 17px;
+    color: #858585;
+  }
+}
+
+@media (max-width: 390px) {
+  .customer-dashboard {
+    gap: 12px;
+  }
+
+  .customer-profile-card {
+    padding: 12px;
+  }
+
+  .customer-stat-card {
+    padding: 8px 4px;
+  }
+
+  .customer-stat-card span {
+    font-size: 11px;
+  }
+
+  .customer-dashboard-card {
+    padding: 10px 11px;
+  }
+}
+/* =========================================
+   ARK MARBLES - MOBILE ACCOUNT LIST DESIGN
+   ========================================= */
+
+@media (max-width: 700px) {
+
+  .customer-dashboard {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+
+  /* ACCOUNT & SUPPORT WRAPPER */
+  .customer-dashboard .customer-dashboard-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+  }
+
+  /* INDIVIDUAL GROUPS */
+  .customer-dashboard .customer-dashboard-group {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  /* SECTION TITLES */
+  .customer-dashboard .customer-dashboard-group-title {
+    display: block !important;
+    color: #d9b878 !important;
+    font-size: 14px !important;
+    font-weight: 750 !important;
+    letter-spacing: 0.4px !important;
+    margin: 0 0 3px !important;
+    padding: 0 !important;
+  }
+
+  /* LIST ROWS */
+  .customer-dashboard .customer-dashboard-card {
+    display: flex !important;
+    align-items: center !important;
+    flex-direction: row !important;
+    gap: 12px !important;
+    min-height: 54px !important;
+    width: 100% !important;
+    padding: 12px !important;
+    margin: 0 !important;
+    border-radius: 12px !important;
+    background: #171717 !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+  }
+
+  /* ICONS */
+  .customer-dashboard .customer-dashboard-icon {
+    width: 21px !important;
+    height: 21px !important;
+    min-width: 21px !important;
+    margin: 0 !important;
+    color: #d9b878 !important;
+  }
+
+  /* TEXT */
+  .customer-dashboard .customer-dashboard-card-copy {
+    flex: 1 !important;
+    min-width: 0 !important;
+  }
+
+  .customer-dashboard .customer-dashboard-card h3 {
+    font-size: 14px !important;
+    font-weight: 650 !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
+    color: #f3f2e9 !important;
+  }
+
+  /* HIDE DESCRIPTIONS ON MOBILE */
+  .customer-dashboard .customer-dashboard-card p {
+    display: none !important;
+  }
+
+  /* ARROW */
+  .customer-dashboard .customer-card-arrow {
+    width: 18px !important;
+    height: 18px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #858585 !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* PROFILE */
+  .customer-dashboard .customer-profile-card {
+    display: grid !important;
+    grid-template-columns: 58px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 10px 12px !important;
+    padding: 14px !important;
+    border-radius: 15px !important;
+  }
+
+  .customer-dashboard .customer-profile-avatar {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+  }
+
+  .customer-dashboard .customer-profile-divider {
+    display: none !important;
+  }
+
+  .customer-dashboard .customer-profile-details {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    min-width: 0 !important;
+  }
+
+  .customer-dashboard .customer-profile-details h2 {
+    font-size: 17px !important;
+    margin: 0 0 3px !important;
+  }
+
+  .customer-dashboard .customer-profile-details p {
+    font-size: 12px !important;
+    margin: 0 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .customer-dashboard .customer-edit-profile {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-height: 43px !important;
+    margin: 0 !important;
+  }
+
+  /* STAT CARDS - 3 HORIZONTAL */
+  .customer-dashboard .customer-stats-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+    margin: 0 !important;
+  }
+
+  .customer-dashboard .customer-stat-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    min-width: 0 !important;
+    min-height: 82px !important;
+    gap: 5px !important;
+    padding: 8px 4px !important;
+    border-radius: 13px !important;
+  }
+
+  .customer-dashboard .customer-stat-card > svg {
+    width: 21px !important;
+    height: 21px !important;
+  }
+
+  .customer-dashboard .customer-stat-card strong {
+    font-size: 16px !important;
+    line-height: 1.2 !important;
+  }
+
+  .customer-dashboard .customer-stat-card span {
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+  }
+
+  /* DISABLED ITEMS */
+  .customer-dashboard .customer-dashboard-card-disabled {
+    opacity: 0.85 !important;
+    cursor: default !important;
+  }
+}
+
+/* VERY SMALL MOBILE */
+@media (max-width: 370px) {
+  .customer-dashboard .customer-dashboard-grid {
+    display: flex !important;
+  }
+
+  .customer-dashboard .customer-dashboard-card {
+    min-height: 50px !important;
+  }
+
+  .customer-dashboard .customer-dashboard-card h3 {
+    font-size: 13px !important;
+  }
+
+  .customer-dashboard .customer-stats-grid {
+    gap: 5px !important;
+  }
+}
+/* =========================================
+   FIX: COMPACT MOBILE ACCOUNT ROWS
+   ========================================= */
+
+@media screen and (max-width: 700px) {
+
+  .customer-dashboard .customer-dashboard-group {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+
+  .customer-dashboard .customer-dashboard-card,
+  .customer-dashboard a.customer-dashboard-card,
+  .customer-dashboard div.customer-dashboard-card {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+
+    height: auto !important;
+    min-height: 56px !important;
+    max-height: none !important;
+
+    padding: 12px 14px !important;
+    margin: 0 !important;
+
+    position: relative !important;
+    box-sizing: border-box !important;
+
+    border-radius: 12px !important;
+    width: 100% !important;
+  }
+
+  /* Icon stays on the left */
+  .customer-dashboard .customer-dashboard-card > .customer-dashboard-icon {
+    display: block !important;
+    position: static !important;
+    flex: 0 0 22px !important;
+    width: 22px !important;
+    height: 22px !important;
+    margin: 0 !important;
+  }
+
+  /* Text next to the icon */
+  .customer-dashboard .customer-dashboard-card-copy {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+  }
+
+  .customer-dashboard .customer-dashboard-card-copy h3 {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    text-align: left !important;
+  }
+
+  .customer-dashboard .customer-dashboard-card-copy p {
+    display: none !important;
+  }
+
+  /* Arrow stays on the far right */
+  .customer-dashboard .customer-dashboard-card > .customer-card-arrow {
+    display: block !important;
+    position: static !important;
+    flex: 0 0 18px !important;
+    width: 18px !important;
+    height: 18px !important;
+    margin: 0 0 0 auto !important;
+    align-self: center !important;
+  }
+
+  /* Remove any layout behavior that makes cards tall */
+  .customer-dashboard .customer-dashboard-card > * {
+    align-self: center !important;
+  }
+
+  .customer-dashboard .customer-dashboard-card {
+    grid-template-columns: none !important;
+    grid-template-rows: none !important;
+    row-gap: 0 !important;
+    column-gap: 12px !important;
+  }
+}
+/* =========================================
+   MOBILE: REMOVE EXCESS EMPTY SPACE
+   ========================================= */
+
+@media screen and (max-width: 700px) {
+
+  .customer-dashboard {
+    height: auto !important;
+    min-height: 0 !important;
+    flex: 0 0 auto !important;
+    justify-content: flex-start !important;
+    align-content: flex-start !important;
+    padding-bottom: 20px !important;
+  }
+
+  .customer-dashboard-grid {
+    height: auto !important;
+    min-height: 0 !important;
+    flex: 0 0 auto !important;
+    justify-content: flex-start !important;
+    align-content: flex-start !important;
+  }
+
+  .customer-dashboard-group {
+    height: auto !important;
+    min-height: 0 !important;
+    flex: 0 0 auto !important;
+  }
+
+  .customer-dashboard-card {
+    flex: 0 0 auto !important;
+  }
+}
+
+/* ==========================================
+   FINAL MOBILE ACCOUNT DASHBOARD FIX
+   ========================================== */
+
+@media screen and (max-width: 700px) {
+
+  /* Main dashboard spacing */
+  .customer-dashboard {
+    gap: 10px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    flex: none !important;
+  }
+
+  /* Profile card compact */
+  .customer-dashboard .customer-profile-card {
+    padding: 10px 12px !important;
+    gap: 10px !important;
+    border-radius: 12px !important;
+  }
+
+  .customer-dashboard .customer-profile-avatar {
+    width: 48px !important;
+    height: 48px !important;
+    flex: 0 0 48px !important;
+  }
+
+  .customer-dashboard .customer-profile-avatar svg {
+    width: 27px !important;
+    height: 27px !important;
+  }
+
+  .customer-dashboard .customer-profile-details h2 {
+    font-size: 16px !important;
+    margin: 0 0 2px !important;
+  }
+
+  .customer-dashboard .customer-profile-details p {
+    font-size: 11px !important;
+  }
+
+  .customer-dashboard .customer-edit-profile {
+    min-height: 34px !important;
+    padding: 7px 10px !important;
+    font-size: 11px !important;
+    border-radius: 8px !important;
+  }
+
+  /* Statistics cards */
+  .customer-dashboard .customer-stats-grid {
+    gap: 6px !important;
+  }
+
+  .customer-dashboard .customer-stat-card {
+    height: 68px !important;
+    min-height: 68px !important;
+    padding: 6px 3px !important;
+    gap: 3px !important;
+    border-radius: 10px !important;
+  }
+
+  .customer-dashboard .customer-stat-card svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .customer-dashboard .customer-stat-card strong {
+    font-size: 16px !important;
+  }
+
+  .customer-dashboard .customer-stat-card span {
+    font-size: 10px !important;
+  }
+
+  /* Account and support groups */
+  .customer-dashboard .customer-dashboard-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    flex: none !important;
+  }
+
+  .customer-dashboard .customer-dashboard-group {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    flex: none !important;
+  }
+
+  .customer-dashboard .customer-dashboard-group-title {
+    font-size: 12px !important;
+    margin: 0 0 2px !important;
+  }
+
+  /* Compact horizontal list rows */
+  .customer-dashboard .customer-dashboard-card {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+
+    height: 46px !important;
+    min-height: 46px !important;
+    max-height: 46px !important;
+
+    padding: 8px 11px !important;
+    gap: 10px !important;
+    margin: 0 !important;
+
+    border-radius: 9px !important;
+    box-sizing: border-box !important;
+    flex: none !important;
+  }
+
+  .customer-dashboard .customer-dashboard-icon {
+    width: 19px !important;
+    height: 19px !important;
+    flex: 0 0 19px !important;
+  }
+
+  .customer-dashboard .customer-dashboard-card-copy {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .customer-dashboard .customer-dashboard-card h3 {
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+  }
+
+  .customer-dashboard .customer-dashboard-card p {
+    display: none !important;
+  }
+
+  .customer-dashboard .customer-card-arrow {
+    width: 16px !important;
+    height: 16px !important;
+    flex: 0 0 16px !important;
+    margin: 0 0 0 auto !important;
+  }
+
+  /* Prevent unnecessary dashboard height */
+  .customer-dashboard > section {
+    flex: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+}
+
+/* FORCE ALL ACCOUNT & SUPPORT CARDS TO THE SAME HEIGHT */
+@media (max-width: 768px) {
+
+  .customer-dashboard .customer-dashboard-grid
+  .customer-dashboard-group
+  .customer-dashboard-card,
+  .customer-dashboard .customer-dashboard-grid
+  .customer-dashboard-group
+  a.customer-dashboard-card,
+  .customer-dashboard .customer-dashboard-grid
+  .customer-dashboard-group
+  div.customer-dashboard-card {
+
+    height: 58px !important;
+    min-height: 58px !important;
+    max-height: 58px !important;
+
+    flex-grow: 0 !important;
+    flex-shrink: 0 !important;
+    flex-basis: 58px !important;
+
+    display: grid !important;
+    grid-template-columns: 24px minmax(0, 1fr) 18px !important;
+    align-items: center !important;
+
+    padding: 0 12px !important;
+    margin: 0 !important;
+    gap: 10px !important;
+
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  .customer-dashboard .customer-dashboard-card-copy {
+    display: block !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .customer-dashboard .customer-dashboard-card h3 {
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .customer-dashboard .customer-dashboard-card p {
+    display: none !important;
+  }
+
+  .customer-dashboard .customer-dashboard-icon {
+    width: 20px !important;
+    height: 20px !important;
+    margin: 0 !important;
+  }
+
+  .customer-dashboard .customer-card-arrow {
+    width: 18px !important;
+    height: 18px !important;
+    margin: 0 !important;
+  }
+
+  .customer-dashboard .customer-dashboard-group {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
   }
 }

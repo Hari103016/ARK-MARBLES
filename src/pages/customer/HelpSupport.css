@@ -1,0 +1,162 @@
+
+.am-help {
+  width: 100%;
+  color: #fff;
+}
+
+.am-help-header {
+  margin-bottom: 28px;
+}
+
+.am-help-eyebrow {
+  color: #d4af37;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.am-help-header h2 {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  margin: 12px 0;
+}
+
+.am-help-header p {
+  font-size: 16px;
+  color: #aaa;
+}
+
+.am-help-card,
+.am-help-option {
+  background: #0d0d0d;
+  border: 1px solid #292929;
+  border-radius: 12px;
+}
+
+.am-help-card {
+  text-align: center;
+  padding: 40px 25px;
+  margin-bottom: 20px;
+}
+
+.am-help-icon {
+  color: #d4af37;
+  margin-bottom: 18px;
+}
+
+.am-help-card h3 {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.am-help-card p {
+  color: #aaa;
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 500px;
+  margin: auto;
+}
+
+.am-help-options {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.am-help-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 24px;
+  color: #d4af37;
+}
+
+.am-help-option h4 {
+  color: #fff;
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+
+.am-help-option p {
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .am-help-header h2 {
+    font-size: 28px;
+  }
+
+  .am-help-header p {
+    font-size: 14px;
+  }
+
+  .am-help-card h3 {
+    font-size: 21px;
+  }
+
+  .am-help-option {
+    padding: 18px;
+  }
+}
+/* =========================
+   MOBILE - HELP & SUPPORT
+========================= */
+@media screen and (max-width: 600px) {
+  .am-help-page {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+  }
+
+  .am-help-page h1 {
+    font-size: 22px;
+  }
+
+  .am-help-page h2 {
+    font-size: 17px;
+  }
+
+  .am-help-page h3 {
+    font-size: 14px;
+  }
+
+  .am-help-page p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .am-help-page article,
+  .am-help-page section,
+  .am-help-page [class*="card"],
+  .am-help-page [class*="faq"] {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .am-help-page input,
+  .am-help-page textarea {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 13px;
+    padding: 10px;
+  }
+
+  .am-help-page button {
+    font-size: 12px;
+    padding: 9px 12px;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .am-help-page h1 {
+    font-size: 20px;
+  }
+
+  .am-help-page h2 {
+    font-size: 15px;
+  }
+}

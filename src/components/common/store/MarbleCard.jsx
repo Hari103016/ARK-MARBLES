@@ -6,30 +6,31 @@ import { ArrowRight, Heart } from "lucide-react";
 import useWishlist from "../../../hooks/useWishlist";
 import "./MarbleCard.css";
 
-const FALLBACK_IMAGE = "/images/hero-marble.jpg";
+const FALLBACK_IMAGE = "/images-optimized/about-marble.webp";
 
-// LOCAL MARBLE PNG IMAGES
+// Optimized WebP marble images
 const MARBLE_IMAGES = {
-  "calacatta gold marble": "/images/marbles/calacatta-gold.png",
-  "carrara white marble": "/images/marbles/carrara-white.png",
-  "nero marquina marble": "/images/marbles/Nero%20Marquina%20Marble.png",
-  "honey onyx marble": "/images/marbles/Honey%20Onyx%20Marble.png",
-  "verde alpi marble": "/images/marbles/Verde%20Alpi%20Marble.png",
-  "blue crystal marble": "/images/marbles/Blue%20Crystal%20Marble.png",
-  "grey emperador marble": "/images/marbles/Grey%20Emperador%20Marble.png",
-  "emperador brown marble": "/images/marbles/Emperador%20Brown%20Marble.png",
-  "burgundy wave marble": "/images/marbles/Burgundy%20Wave%20Marble.png",
-  "black & white fusion marble": "/images/marbles/Black%20%26%20White%20Fusion%20Marble.png",
-  "emerald fusion marble": "/images/marbles/Emerald%20Fusion%20Marble.png",
-  "blue river fusion marble": "/images/marbles/Blue%20River%20Fusion%20Marble.png",
+  "calacatta gold marble": "/images-optimized/marbles/calacatta-gold.webp",
+  "carrara white marble": "/images-optimized/marbles/carrara-white.webp",
+  "nero marquina marble": "/images-optimized/marbles/Nero Marquina Marble.webp",
+  "honey onyx marble": "/images-optimized/marbles/Honey Onyx Marble.webp",
+  "verde alpi marble": "/images-optimized/marbles/Verde Alpi Marble.webp",
+  "blue crystal marble": "/images-optimized/marbles/Blue Crystal Marble.webp",
+  "grey emperador marble": "/images-optimized/marbles/Grey Emperador Marble.webp",
+  "emperador brown marble": "/images-optimized/marbles/Emperador Brown Marble.webp",
+  "burgundy wave marble": "/images-optimized/marbles/Burgundy Wave Marble.webp",
+  "black & white fusion marble": "/images-optimized/marbles/Black & White Fusion Marble.webp",
+  "emerald fusion marble": "/images-optimized/marbles/Emerald Fusion Marble.webp",
+  "blue river fusion marble": "/images-optimized/marbles/Blue River Fusion Marble.webp",
 };
 
+// Optimized WebP construction images
 const PRODUCT_IMAGES = {
-  steel: "/images/construction/ymt-rod.jpg",
-  cement: "/images/construction/cement.jpg",
-  brick: "/images/construction/red-brick.jpg",
-  pipe: "/images/construction/pvc-pipe.jpg",
-  adhesive: "/images/construction/tile-adhesive.jpg",
+  steel: "/images-optimized/construction/ymt-rod.webp",
+  cement: "/images-optimized/construction/cement.webp",
+  brick: "/images-optimized/construction/red-brick.webp",
+  pipe: "/images-optimized/construction/pvc-pipe.webp",
+  adhesive: "/images-optimized/construction/tile-adhesive.webp",
 };
 
 function getProductName(product) {
@@ -46,11 +47,17 @@ function getProductImage(product) {
   const name = getProductName(product).trim().toLowerCase();
 
   // Construction product images
-  if (name.includes("tmt") || name.includes("steel rod") || name.includes("steel")) {
+  if (
+    name.includes("tmt") ||
+    name.includes("steel rod") ||
+    name.includes("steel")
+  ) {
     return PRODUCT_IMAGES.steel;
   }
 
-  if (name.includes("cement")) return PRODUCT_IMAGES.cement;
+  if (name.includes("cement")) {
+    return PRODUCT_IMAGES.cement;
+  }
 
   if (name.includes("brick") || name.includes("block")) {
     return PRODUCT_IMAGES.brick;
@@ -64,11 +71,12 @@ function getProductImage(product) {
     return PRODUCT_IMAGES.adhesive;
   }
 
-  // Use the correct local PNG for each marble
+  // Use optimized local marble images
   if (MARBLE_IMAGES[name]) {
     return MARBLE_IMAGES[name];
   }
 
+  // Keep database-provided images working
   const images = Array.isArray(product?.images)
     ? product.images
     : [];
@@ -97,7 +105,9 @@ function getProductPrice(product) {
   ];
 
   for (const value of fields) {
-    if (value === null || value === undefined || value === "") continue;
+    if (value === null || value === undefined || value === "") {
+      continue;
+    }
 
     const price = Number(value);
 
@@ -128,12 +138,17 @@ function getProductUnit(product) {
     product?.unit_of_measure ||
     product?.selling_unit;
 
-  if (explicitUnit) return String(explicitUnit).trim();
+  if (explicitUnit) {
+    return String(explicitUnit).trim();
+  }
 
   const name = getProductName(product).toLowerCase();
 
   const category = String(
-    product?.category_name || product?.category || product?.type || ""
+    product?.category_name ||
+      product?.category ||
+      product?.type ||
+      ""
   ).toLowerCase();
 
   if (
@@ -141,20 +156,26 @@ function getProductUnit(product) {
     name.includes("adhesive") ||
     name.includes("grout") ||
     name.includes("waterproofing")
-  ) return "bag";
+  ) {
+    return "bag";
+  }
 
   if (
     name.includes("tmt") ||
     name.includes("steel rod") ||
     category.includes("steel")
-  ) return "kg";
+  ) {
+    return "kg";
+  }
 
   if (
     name.includes("brick") ||
     name.includes("block") ||
     name.includes("pipe") ||
     category.includes("plumbing")
-  ) return "piece";
+  ) {
+    return "piece";
+  }
 
   if (
     category.includes("marble") ||
@@ -164,7 +185,9 @@ function getProductUnit(product) {
     name.includes("granite") ||
     product?.price_per_sqft != null ||
     product?.price_per_sq_ft != null
-  ) return "sq. ft.";
+  ) {
+    return "sq. ft.";
+  }
 
   return "piece";
 }
@@ -179,7 +202,9 @@ export default function MarbleCard({ marble }) {
   const [imageFailed, setImageFailed] = useState(false);
 
   useEffect(() => {
-    setImageSrc(marble ? getProductImage(marble) : FALLBACK_IMAGE);
+    setImageSrc(
+      marble ? getProductImage(marble) : FALLBACK_IMAGE
+    );
     setImageFailed(false);
   }, [marble]);
 
@@ -244,7 +269,9 @@ export default function MarbleCard({ marble }) {
 
         <button
           type="button"
-          className={`marble-card-wishlist${inWishlist ? " active" : ""}`}
+          className={`marble-card-wishlist${
+            inWishlist ? " active" : ""
+          }`}
           onClick={handleWishlist}
           aria-label={
             inWishlist
@@ -262,7 +289,9 @@ export default function MarbleCard({ marble }) {
       </div>
 
       <div className="marble-card-content">
-        <p className="marble-card-description">{description}</p>
+        <p className="marble-card-description">
+          {description}
+        </p>
 
         <div className="marble-card-title-price">
           <h3 className="marble-card-title">

@@ -1,0 +1,123 @@
+
+.am-notifications {
+  color: #fff;
+  width: 100%;
+}
+
+.am-notifications-header {
+  margin-bottom: 28px;
+}
+
+.am-notifications-eyebrow {
+  color: #d4af37;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.am-notifications-header h2 {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  margin: 12px 0;
+}
+
+.am-notifications-header p {
+  font-size: 16px;
+  color: #aaa;
+}
+
+.am-notifications-card {
+  border: 1px solid #292929;
+  border-radius: 12px;
+  background: #0d0d0d;
+  padding: 55px 25px;
+  text-align: center;
+}
+
+.am-notifications-icon {
+  color: #d4af37;
+  margin-bottom: 20px;
+}
+
+.am-notifications-card h3 {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.am-notifications-card p {
+  color: #aaa;
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 450px;
+  margin: auto;
+}
+
+@media (max-width: 600px) {
+  .am-notifications-header h2 {
+    font-size: 28px;
+  }
+
+  .am-notifications-header p {
+    font-size: 14px;
+  }
+
+  .am-notifications-card h3 {
+    font-size: 21px;
+  }
+
+  .am-notifications-card p {
+    font-size: 14px;
+  }
+}
+/* =========================
+   MOBILE - NOTIFICATIONS
+========================= */
+@media screen and (max-width: 600px) {
+  .am-notifications-page {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+  }
+
+  .am-notifications-page h1 {
+    font-size: 22px;
+  }
+
+  .am-notifications-page h2 {
+    font-size: 17px;
+  }
+
+  .am-notifications-page p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .am-notifications-page article,
+  .am-notifications-page section,
+  .am-notifications-page [class*="card"],
+  .am-notifications-page [class*="notification"] {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .am-notifications-page button {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+
+  .am-notifications-page svg {
+    max-width: 24px;
+    max-height: 24px;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .am-notifications-page h1 {
+    font-size: 20px;
+  }
+
+  .am-notifications-page p {
+    font-size: 11px;
+  }
+}

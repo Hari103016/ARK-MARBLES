@@ -479,11 +479,11 @@ export default function Home() {
 
   const marbleProducts = filteredProducts
     .filter((product) => product.category === "marble")
-    .slice(0, 4);
+    .slice(0, 6);
 
   const constructionProducts = filteredProducts
     .filter((product) => product.category === "construction")
-    .slice(0, 4);
+    .slice(0, 5);
 
   return (
     <main className="ark-home">
@@ -498,7 +498,12 @@ export default function Home() {
           </h1>
 
           <h2>
-            Luxury Marble &amp; Construction Materials for Your Dream Space
+            <span className="ark-home-hero-copy-desktop">
+              Luxury Marble &amp; Construction Materials for Your Dream Space
+            </span>
+            <span className="ark-home-hero-copy-mobile">
+              Luxury Marble &amp; Construction Materials for Your Dream Space
+            </span>
           </h2>
 
           <ul className="ark-home-hero-points">
@@ -512,14 +517,18 @@ export default function Home() {
               to="/marbles"
               className="ark-home-button ark-home-button-gold"
             >
-              Shop Marbles <ArrowRight size={17} />
+              <span className="ark-home-button-label-desktop">Shop Marbles</span>
+              <span className="ark-home-button-label-mobile">Shop Marbles</span>
+              <ArrowRight size={17} />
             </Link>
 
             <Link
               to="/construction"
               className="ark-home-button ark-home-button-outline"
             >
-              Construction Materials <ArrowRight size={17} />
+              <span className="ark-home-button-label-desktop">Construction Materials</span>
+              <span className="ark-home-button-label-mobile">Construction Materials</span>
+              <ArrowRight size={17} />
             </Link>
           </div>
         </div>

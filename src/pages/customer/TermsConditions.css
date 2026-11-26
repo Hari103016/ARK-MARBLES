@@ -1,0 +1,165 @@
+
+.am-terms {
+  width: 100%;
+  color: #fff;
+}
+
+.am-terms-header {
+  margin-bottom: 28px;
+}
+
+.am-terms-eyebrow {
+  color: #d4af37;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.am-terms-header h2 {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  margin: 12px 0;
+}
+
+.am-terms-header p {
+  font-size: 16px;
+  color: #aaa;
+}
+
+.am-terms-card {
+  background: #0d0d0d;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  padding: 35px;
+  margin-bottom: 20px;
+}
+
+.am-terms-icon {
+  color: #d4af37;
+  margin-bottom: 18px;
+}
+
+.am-terms-card h3 {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.am-terms-card p {
+  color: #aaa;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.am-terms-content {
+  background: #0d0d0d;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  padding: 30px;
+}
+
+.am-terms-content section {
+  padding: 20px 0;
+  border-bottom: 1px solid #242424;
+}
+
+.am-terms-content section:first-child {
+  padding-top: 0;
+}
+
+.am-terms-content section:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.am-terms-content h3 {
+  color: #d4af37;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.am-terms-content p {
+  color: #aaa;
+  font-size: 15px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .am-terms-header h2 {
+    font-size: 28px;
+  }
+
+  .am-terms-header p {
+    font-size: 14px;
+  }
+
+  .am-terms-card,
+  .am-terms-content {
+    padding: 20px;
+  }
+
+  .am-terms-content h3 {
+    font-size: 18px;
+  }
+
+  .am-terms-content p {
+    font-size: 14px;
+  }
+}
+/* =========================
+   MOBILE - TERMS & CONDITIONS
+========================= */
+@media screen and (max-width: 600px) {
+  .am-terms-page {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+  }
+
+  .am-terms-page h1 {
+    font-size: 22px;
+  }
+
+  .am-terms-page h2 {
+    font-size: 17px;
+  }
+
+  .am-terms-page h3 {
+    font-size: 14px;
+  }
+
+  .am-terms-page p,
+  .am-terms-page li {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .am-terms-page article,
+  .am-terms-page section,
+  .am-terms-page [class*="card"] {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .am-terms-page ul,
+  .am-terms-page ol {
+    padding-left: 20px;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .am-terms-page h1 {
+    font-size: 20px;
+  }
+
+  .am-terms-page h2 {
+    font-size: 15px;
+  }
+
+  .am-terms-page p,
+  .am-terms-page li {
+    font-size: 11px;
+  }
+}

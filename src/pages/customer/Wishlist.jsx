@@ -1,55 +1,21 @@
 
-import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { useState } from "react";
 import {
-  ArrowLeft,
   Heart,
-  ShoppingCart,
+  ShoppingBag,
   Trash2,
+  ArrowRight,
   Gem,
-  ArrowUpRight,
-  CheckCircle2,
-  AlertCircle,
-  Package,
-  RefreshCw,
 } from "lucide-react";
-
-import { supabase } from "../../lib/supabase";
-import { useWishlistContext } from "../../context/WishlistContext.jsx";
-import { useCartContext } from "../../context/CartContext.jsx";
+import useWishlist from "../../hooks/useWishlist";
 import "./Wishlist.css";
 
-function getId(product) {
-  return product?.id ?? product?.product_id ?? product?.marble_id ?? null;
-}
+function formatCurrency(value) {
+  const price = Number(value);
 
-function getName(product) {
-  return product?.name || product?.title || product?.product_name || "Marble";
-}
+  if (!Number.isFinite(price)) return "Price on request";
 
-function getImage(product) {
-  return (
-    product?.image_url ||
-    product?.image ||
-    product?.thumbnail ||
-    (Array.isArray(product?.images) ? product.images[0] : "") ||
-    ""
-  );
-}
-
-function getPrice(product) {
-  const value = Number(
-    product?.price_per_sqft ??
-      product?.price ??
-      product?.sale_price ??
-      product?.amount ??
-      0
-  );
-
-  return Number.isFinite(value) && value >= 0 ? value : 0;
-}
-
-function formatPrice(price) {
   return new Intl.NumberFormat("en-IN", {
     style: "currency",
     currency: "INR",
@@ -57,522 +23,287 @@ function formatPrice(price) {
   }).format(price);
 }
 
-function getAvailability(product) {
-  const status = String(product?.status || "").trim().toLowerCase();
+function getPrice(item) {
+  const candidates = [
+    item?.price_per_unit,
+    item?.selling_price,
+    item?.price_per_sqft,
+    item?.price_per_sq_ft,
+    item?.price_per_square_foot,
+    item?.unit_price,
+    item?.base_price,
+    item?.rate,
+    item?.price,
+  ];
 
-  if (
-    product?.is_available === false ||
-    ["sold", "unavailable", "out_of_stock", "out of stock", "inactive"].includes(status)
-  ) {
-    return { available: false, label: "Unavailable" };
-  }
+  const value = candidates.find(
+    (candidate) =>
+      candidate !== null &&
+      candidate !== undefined &&
+      candidate !== ""
+  );
 
-  const stockValue =
-    product?.stock_quantity != null
-      ? product.stock_quantity
-      : product?.stock;
+  return value === undefined ? null : Number(value);
+}
 
-  if (stockValue != null) {
-    const stock = Number(stockValue);
+function getUnit(item) {
+  return (
+    item?.unit ||
+    item?.price_unit ||
+    item?.unit_of_measure ||
+    item?.selling_unit ||
+    "sq. ft."
+  );
+}
 
-    if (!Number.isFinite(stock) || stock <= 0) {
-      return { available: false, label: "Out of stock" };
-    }
-  }
-
-  return { available: true, label: "Available" };
+function getImage(item) {
+  return (
+    item?.image_url ||
+    item?.image ||
+    item?.thumbnail_url ||
+    (Array.isArray(item?.images) ? item.images[0] : null) ||
+    "/images/hero-marble.jpg"
+  );
 }
 
 export default function Wishlist() {
   const {
-    items = [],
+    items,
     removeFromWishlist,
-    clearWishlist,
-  } = useWishlistContext();
+    loading,
+    userId,
+  } = useWishlist();
 
-  const { addToCart } = useCartContext();
+  const [removingId, setRemovingId] = useState(null);
+  const [error, setError] = useState("");
 
-  const [liveProducts, setLiveProducts] = useState({});
-  const [refreshing, setRefreshing] = useState(false);
-  const [loadError, setLoadError] = useState("");
-  const [message, setMessage] = useState(null);
-  const [addingId, setAddingId] = useState(null);
-  const [showClearConfirm, setShowClearConfirm] = useState(false);
-
-  const refreshProducts = useCallback(async () => {
-    if (items.length === 0) {
-      setLiveProducts({});
-      setLoadError("");
-      setRefreshing(false);
-      return;
-    }
-
-    const ids = [
-      ...new Set(
-        items
-          .map(getId)
-          .filter((id) => id != null)
-          .map(String)
-      ),
-    ];
-
-    if (ids.length === 0) {
-      setLoadError("Saved products have no valid product IDs.");
-      return;
-    }
-
-    setRefreshing(true);
-    setLoadError("");
+  async function handleRemove(id) {
+    setError("");
+    setRemovingId(id);
 
     try {
-      // The IDs in the current project are from public.marbles.
-      // Fetch the current product records instead of trusting stale
-      // price, image, and stock values stored in localStorage.
-      const { data, error } = await supabase
-        .from("marbles")
-        .select("*")
-        .in("id", ids);
-
-      if (error) throw error;
-
-      const productMap = {};
-
-      for (const product of data || []) {
-        productMap[String(product.id)] = product;
-      }
-
-      setLiveProducts(productMap);
-
-      const missingIds = ids.filter((id) => !productMap[id]);
-
-      if (missingIds.length > 0) {
-        setLoadError(
-          "Some saved products could not be found in the current marble catalogue. Remove unavailable entries or check their product IDs."
-        );
-      }
-    } catch (error) {
-      console.error("Unable to refresh wishlist products:", error);
-      setLoadError(
-        "Current product information could not be loaded. Cart actions are disabled until stock can be verified."
-      );
+      await removeFromWishlist(id);
+    } catch (err) {
+      console.error("Wishlist removal error:", err);
+      setError("Unable to remove this item. Please try again.");
     } finally {
-      setRefreshing(false);
-    }
-  }, [items]);
-
-  useEffect(() => {
-    refreshProducts();
-  }, [refreshProducts]);
-
-  const displayItems = useMemo(
-    () =>
-      items.map((saved) => {
-        const id = getId(saved);
-        const live = id == null ? null : liveProducts[String(id)];
-
-        // The live database row takes precedence over saved values.
-        // This prevents stale localStorage stock and price from
-        // overriding current Supabase values.
-        return {
-          ...saved,
-          ...(live || {}),
-          id: id ?? live?.id,
-          _databaseProductFound: Boolean(live),
-        };
-      }),
-    [items, liveProducts]
-  );
-
-  function showMessage(type, text) {
-    setMessage({ type, text });
-  }
-
-  function handleRemove(product) {
-    const id = getId(product);
-
-    if (id == null) {
-      showMessage("error", "Unable to identify this product.");
-      return;
-    }
-
-    removeFromWishlist(id);
-    showMessage("success", `${getName(product)} removed from your wishlist.`);
-  }
-
-  async function handleAddToCart(product) {
-    const id = getId(product);
-
-    if (id == null) {
-      showMessage("error", "Unable to identify this product.");
-      return;
-    }
-
-    if (!product._databaseProductFound) {
-      showMessage("error", "Refresh product details before adding this item to the cart.");
-      await refreshProducts();
-      return;
-    }
-
-    // Re-read the selected product before adding it. This reduces
-    // the chance of acting on stock data that changed since page load.
-    setAddingId(String(id));
-    setMessage(null);
-
-    try {
-      const { data: currentProduct, error } = await supabase
-        .from("marbles")
-        .select("*")
-        .eq("id", id)
-        .maybeSingle();
-
-      if (error) throw error;
-
-      if (!currentProduct) {
-        showMessage("error", "This product is no longer in the catalogue.");
-        await refreshProducts();
-        return;
-      }
-
-      const availability = getAvailability(currentProduct);
-
-      if (!availability.available) {
-        showMessage("error", "This marble is currently out of stock or unavailable.");
-        await refreshProducts();
-        return;
-      }
-
-      addToCart(currentProduct, 1);
-      showMessage("success", `${getName(currentProduct)} added to your cart.`);
-      await refreshProducts();
-    } catch (error) {
-      console.error("Unable to add wishlist product to cart:", error);
-      showMessage(
-        "error",
-        error.message || "Unable to verify this product. Please try again."
-      );
-    } finally {
-      setAddingId(null);
+      setRemovingId(null);
     }
   }
 
-  function handleClearWishlist() {
-    clearWishlist();
-    setShowClearConfirm(false);
-    showMessage("success", "Your wishlist has been cleared.");
+  if (loading) {
+    return (
+      <main className="wishlist-page">
+        <div className="wishlist-container">
+          <div className="wishlist-loading">
+            <div className="wishlist-loading-spinner" />
+            <p>Loading your wishlist...</p>
+          </div>
+        </div>
+      </main>
+    );
   }
 
-  return (
-    <main className="wishlist-page">
-      <div className="wishlist-container">
-        <header className="wishlist-topbar">
-          <Link to="/" className="wishlist-back-link">
-            <ArrowLeft size={17} />
-            <span>Continue Shopping</span>
-          </Link>
-
-          <Link to="/" className="wishlist-brand" aria-label="ARK MARBLES home">
-            <span className="wishlist-brand-icon">
-              <Gem size={21} />
-            </span>
-            <span>ARK MARBLES</span>
-          </Link>
-        </header>
-
-        <section className="wishlist-heading">
-          <div>
-            <span className="wishlist-eyebrow">YOUR PERSONAL COLLECTION</span>
-            <h1>My Wishlist</h1>
-            <p>
-              Keep your favourite marble designs together and find them
-              whenever you need them.
-            </p>
-          </div>
-
-          <div className="wishlist-heading-actions">
-            <div className="wishlist-count">
-              <Heart size={19} />
-              <span>
-                {items.length} {items.length === 1 ? "item" : "items"} saved
-              </span>
-            </div>
-
-            {items.length > 0 && (
-              <button
-                type="button"
-                className="wishlist-refresh-button"
-                onClick={refreshProducts}
-                disabled={refreshing}
-              >
-                <RefreshCw
-                  size={15}
-                  className={refreshing ? "wishlist-spinning" : ""}
-                />
-                {refreshing ? "Refreshing..." : "Refresh products"}
-              </button>
-            )}
-          </div>
-        </section>
-
-        {message && (
-          <div
-            className={`wishlist-message ${
-              message.type === "success" ? "is-success" : "is-error"
-            }`}
-            role={message.type === "error" ? "alert" : "status"}
-          >
-            {message.type === "success" ? (
-              <CheckCircle2 size={18} />
-            ) : (
-              <AlertCircle size={18} />
-            )}
-
-            <span>{message.text}</span>
-
-            <button
-              type="button"
-              aria-label="Dismiss notification"
-              onClick={() => setMessage(null)}
-            >
-              ×
-            </button>
-          </div>
-        )}
-
-        {loadError && (
-          <div className="wishlist-load-warning" role="status">
-            <AlertCircle size={18} />
-            <span>{loadError}</span>
-            <button type="button" onClick={refreshProducts} disabled={refreshing}>
-              Retry
-            </button>
-          </div>
-        )}
-
-        {items.length === 0 ? (
+  if (!userId) {
+    return (
+      <main className="wishlist-page">
+        <div className="wishlist-container">
           <section className="wishlist-empty">
             <div className="wishlist-empty-icon">
               <Heart size={35} />
             </div>
 
-            <span className="wishlist-eyebrow">NOTHING SAVED YET</span>
-            <h2>Your wishlist is waiting</h2>
+            <span className="wishlist-empty-eyebrow">
+              ACCOUNT REQUIRED
+            </span>
+
+            <h2>Please log in</h2>
+
             <p>
-              Explore our marble collection and save the designs you love.
-              They will appear here for easy access.
+              Log in to view and manage your personal marble wishlist.
             </p>
 
-            <Link to="/marbles" className="wishlist-primary-button">
-              Explore Marbles
-              <ArrowUpRight size={17} />
+            <Link to="/login" className="wishlist-empty-button">
+              Login to Your Account
+              <ArrowRight size={17} />
             </Link>
           </section>
-        ) : (
+        </div>
+      </main>
+    );
+  }
+
+  return (
+    <main className="wishlist-page">
+      <div className="wishlist-container">
+
+        {/* HEADER */}
+        <header className="wishlist-header">
+          <div className="wishlist-heading-content">
+            <span className="wishlist-eyebrow">
+              <span className="wishlist-eyebrow-line" />
+              YOUR COLLECTION
+            </span>
+
+            <h1>My Wishlist</h1>
+
+            <p>
+              Keep track of the marble designs you love and
+              revisit them whenever you wish.
+            </p>
+          </div>
+
+          <div className="wishlist-count">
+            <Heart size={18} />
+            <span>
+              {items.length}{" "}
+              {items.length === 1 ? "Saved Item" : "Saved Items"}
+            </span>
+          </div>
+        </header>
+
+        {/* ERROR */}
+        {error && (
+          <div className="wishlist-error" role="alert">
+            <p>{error}</p>
+          </div>
+        )}
+
+        {/* WISHLIST */}
+        {items.length > 0 ? (
           <>
             <div className="wishlist-toolbar">
-              <span>Saved designs</span>
-
-              <button
-                type="button"
-                className="wishlist-clear-button"
-                onClick={() => setShowClearConfirm(true)}
-              >
-                <Trash2 size={15} />
-                Clear Wishlist
-              </button>
+              <span>
+                <strong>{items.length}</strong>{" "}
+                {items.length === 1 ? "product" : "products"} saved
+              </span>
             </div>
 
-            {refreshing && Object.keys(liveProducts).length === 0 && (
-              <div className="wishlist-loading">
-                <RefreshCw size={20} className="wishlist-spinning" />
-                <span>Checking current product details...</span>
-              </div>
-            )}
-
-            <section className="wishlist-grid">
-              {displayItems.map((product, index) => {
-                const id = getId(product) ?? index;
-                const name = getName(product);
-                const image = getImage(product);
-                const price = getPrice(product);
-                const availability = getAvailability(product);
-                const isAdding = addingId === String(id);
-                const verified = product._databaseProductFound;
+            <div className="wishlist-grid">
+              {items.map((item) => {
+                const price = getPrice(item);
 
                 return (
-                  <article className="wishlist-card" key={String(id)}>
-                    <Link
-                      to={`/marbles/${encodeURIComponent(String(id))}`}
-                      className="wishlist-card-image"
-                      aria-label={`View ${name} details`}
-                    >
-                      {image ? (
-                        <img
-                          src={image}
-                          alt={name}
-                          loading="lazy"
-                          onError={(event) => {
-                            event.currentTarget.style.display = "none";
-                            event.currentTarget.nextElementSibling?.classList.add(
-                              "is-visible"
-                            );
-                          }}
-                        />
-                      ) : null}
+                  <article
+                    className="wishlist-card"
+                    key={item.id}
+                  >
+                    {/* PRODUCT IMAGE */}
+                    <div className="wishlist-card-image">
+                      <img
+                        className="wishlist-product-image"
+                        src={getImage(item)}
+                        alt={item.name || "Marble"}
+                        loading="lazy"
+                        onError={(event) => {
+                          event.currentTarget.onerror = null;
+                          event.currentTarget.src =
+                            "/images/hero-marble.jpg";
+                        }}
+                      />
 
-                      <div
-                        className={`wishlist-image-placeholder ${
-                          image ? "has-image" : "is-visible"
-                        }`}
-                      >
-                        <Gem size={46} />
-                        <span>MARBLE IMAGE UNAVAILABLE</span>
-                      </div>
-
-                      <span
-                        className={`wishlist-availability ${
-                          !verified
-                            ? "is-pending"
-                            : availability.available
-                              ? "is-available"
-                              : "is-unavailable"
-                        }`}
-                      >
-                        <span className="wishlist-status-dot" />
-                        {!verified
-                          ? "Checking stock"
-                          : availability.label}
+                      <span className="wishlist-category-badge">
+                        {item.category || "Marble"}
                       </span>
-                    </Link>
 
-                    <button
-                      type="button"
-                      className="wishlist-remove-icon"
-                      aria-label={`Remove ${name} from wishlist`}
-                      title="Remove from wishlist"
-                      onClick={() => handleRemove(product)}
-                    >
-                      <Heart size={18} fill="currentColor" />
-                    </button>
-
-                    <div className="wishlist-card-content">
-                      <div className="wishlist-product-category">
-                        {product.category || "Marble Collection"}
-                      </div>
-
-                      <h2>{name}</h2>
-
-                      {product.color && (
-                        <p className="wishlist-product-detail">
-                          Colour: {product.color}
-                        </p>
-                      )}
-
-                      {product.finish && (
-                        <p className="wishlist-product-detail">
-                          Finish: {product.finish}
-                        </p>
-                      )}
-
-                      <div className="wishlist-price-row">
-                        <span className="wishlist-price">
-                          {formatPrice(price)}
-                        </span>
-
-                        {product.price_per_sqft != null && (
-                          <span className="wishlist-price-unit">/ sq. ft.</span>
+                      <button
+                        type="button"
+                        className="wishlist-remove-button"
+                        title="Remove from wishlist"
+                        aria-label={`Remove ${item.name} from wishlist`}
+                        disabled={removingId === item.id}
+                        onClick={() => handleRemove(item.id)}
+                      >
+                        {removingId === item.id ? (
+                          <span className="wishlist-remove-loader" />
+                        ) : (
+                          <Trash2 size={17} />
                         )}
+                      </button>
+                    </div>
+
+                    {/* PRODUCT CONTENT */}
+                    <div className="wishlist-card-content">
+                      <div className="wishlist-product-top">
+                        <h2>{item.name || "Marble Product"}</h2>
+
+                        <p className="wishlist-description">
+                          {item.description ||
+                            "Explore this premium material from ARK MARBLES."}
+                        </p>
                       </div>
 
-                      <div className="wishlist-card-actions">
-                        <button
-                          type="button"
-                          className="wishlist-cart-button"
-                          disabled={
-                            !verified ||
-                            !availability.available ||
-                            refreshing ||
-                            isAdding
-                          }
-                          onClick={() => handleAddToCart(product)}
-                        >
-                          <ShoppingCart size={16} />
-                          {isAdding
-                            ? "Verifying..."
-                            : !verified
-                              ? "Verify Product"
-                              : availability.available
-                                ? "Add to Cart"
-                                : "Unavailable"}
-                        </button>
+                      {/* PRICE */}
+                      <div className="wishlist-price-row">
+                        <div className="wishlist-price">
+                          <span>Starting from</span>
 
-                        <Link
-                          to={`/marbles/${encodeURIComponent(String(id))}`}
-                          className="wishlist-details-button"
-                          aria-label={`View ${name} details`}
-                          title="View product details"
-                        >
-                          <ArrowUpRight size={18} />
-                        </Link>
+                          <strong>
+                            {price === null ||
+                            !Number.isFinite(price)
+                              ? "Price on request"
+                              : formatCurrency(price)}
+                          </strong>
+
+                          {price !== null &&
+                            Number.isFinite(price) && (
+                              <small>/ {getUnit(item)}</small>
+                            )}
+                        </div>
                       </div>
+
+                      {/* ACTION */}
+                      <Link
+                        to={`/marbles/${item.id}`}
+                        className="wishlist-view-button"
+                      >
+                        <ShoppingBag size={16} />
+                        <span>Explore Product</span>
+                        <ArrowRight size={16} />
+                      </Link>
                     </div>
                   </article>
                 );
               })}
-            </section>
+            </div>
           </>
-        )}
-
-        <footer className="wishlist-footer">
-          <Package size={17} />
-          <span>Your favourite marble designs, all in one place.</span>
-        </footer>
-      </div>
-
-      {showClearConfirm && (
-        <div
-          className="wishlist-modal-overlay"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              setShowClearConfirm(false);
-            }
-          }}
-        >
-          <section
-            className="wishlist-confirm-dialog"
-            role="alertdialog"
-            aria-modal="true"
-            aria-labelledby="wishlist-confirm-title"
-          >
-            <div className="wishlist-confirm-icon">
-              <Trash2 size={24} />
+        ) : (
+          /* EMPTY STATE */
+          <section className="wishlist-empty">
+            <div className="wishlist-empty-icon">
+              <Heart size={35} />
             </div>
 
-            <h2 id="wishlist-confirm-title">Clear your wishlist?</h2>
+            <span className="wishlist-empty-eyebrow">
+              YOUR COLLECTION IS EMPTY
+            </span>
+
+            <h2>No saved marbles yet</h2>
+
             <p>
-              This removes all saved products from your wishlist. You can
-              add them again later from the marble collection.
+              Explore our collection and save the marble designs
+              you love to your wishlist.
             </p>
 
-            <div className="wishlist-confirm-actions">
-              <button
-                type="button"
-                className="wishlist-cancel-button"
-                onClick={() => setShowClearConfirm(false)}
-              >
-                Keep Items
-              </button>
-
-              <button
-                type="button"
-                className="wishlist-confirm-delete"
-                onClick={handleClearWishlist}
-              >
-                Clear Wishlist
-              </button>
-            </div>
+            <Link
+              to="/marbles"
+              className="wishlist-empty-button"
+            >
+              <ShoppingBag size={17} />
+              Explore Marbles
+              <ArrowRight size={17} />
+            </Link>
           </section>
-        </div>
-      )}
+        )}
+
+        {/* FOOTER */}
+        <footer className="wishlist-footer">
+          <span className="wishlist-footer-line" />
+          <Gem size={15} />
+          <span>ARK MARBLES</span>
+          <span className="wishlist-footer-line" />
+        </footer>
+      </div>
     </main>
   );
 }

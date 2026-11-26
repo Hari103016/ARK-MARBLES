@@ -1,0 +1,151 @@
+
+.am-about {
+  width: 100%;
+  color: #fff;
+}
+
+.am-about-header {
+  margin-bottom: 28px;
+}
+
+.am-about-eyebrow {
+  color: #d4af37;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.am-about-header h2 {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  margin: 12px 0;
+}
+
+.am-about-header p {
+  font-size: 16px;
+  color: #aaa;
+}
+
+.am-about-card,
+.am-about-item {
+  background: #0d0d0d;
+  border: 1px solid #292929;
+  border-radius: 12px;
+}
+
+.am-about-card {
+  text-align: center;
+  padding: 45px 30px;
+  margin-bottom: 20px;
+}
+
+.am-about-icon {
+  color: #d4af37;
+  margin-bottom: 20px;
+}
+
+.am-about-card h3 {
+  font-family: Georgia, serif;
+  font-size: 27px;
+  margin-bottom: 18px;
+}
+
+.am-about-card p {
+  color: #aaa;
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 600px;
+  margin: auto;
+}
+
+.am-about-sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.am-about-item {
+  padding: 28px;
+  color: #d4af37;
+}
+
+.am-about-item h4 {
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  margin: 18px 0 12px;
+}
+
+.am-about-item p {
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .am-about-header h2 {
+    font-size: 28px;
+  }
+
+  .am-about-header p {
+    font-size: 14px;
+  }
+
+  .am-about-card h3 {
+    font-size: 22px;
+  }
+
+  .am-about-sections {
+    grid-template-columns: 1fr;
+  }
+}
+/* =========================
+   MOBILE - ABOUT US
+========================= */
+@media screen and (max-width: 600px) {
+  .am-about-page {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+  }
+
+  .am-about-page h1 {
+    font-size: 22px;
+  }
+
+  .am-about-page h2 {
+    font-size: 17px;
+  }
+
+  .am-about-page h3 {
+    font-size: 14px;
+  }
+
+  .am-about-page p {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .am-about-page article,
+  .am-about-page section,
+  .am-about-page [class*="card"] {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .am-about-page img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .am-about-page h1 {
+    font-size: 20px;
+  }
+
+  .am-about-page h2 {
+    font-size: 15px;
+  }
+}
